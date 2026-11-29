@@ -253,6 +253,18 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
 .fr-w { right: 4px; top: 50%; width: 14px; height: 56px; transform: translateY(-50%); cursor: ew-resize; }
 .fr-size { position: absolute; right: 6px; bottom: 6px; padding: 2px 6px; border-radius: 4px; background: rgba(15, 42, 82, .85); color: #fff; font-family: var(--f-mono); font-size: 11px; pointer-events: none; }
 .pic.fr .fr-tools button, .pic.fr .fr-tools label { padding: 4px 6px; font-size: 11px; }
+/* video in place of a picture */
+.yt { position: absolute; inset: 0; z-index: 2; }
+.yt iframe { width: 100%; height: 100%; border: 0; display: block; }
+.yt:has(.yt-link) { background: transparent; }
+.yt-link { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: #fff; text-decoration: none; background: rgba(8, 16, 30, .28); }
+.yt-link:hover { background: rgba(8, 16, 30, .4); }
+.yt-play { width: 60px; height: 42px; border-radius: 12px; background: #e62117; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+.yt-cap { font-size: 13px; font-weight: 500; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.yt-lab { font-size: 13px; font-weight: 500; }
+.yt-form input, .yt-form textarea { font: inherit; font-size: 14px; width: min(560px, 80vw); padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.yt-form textarea { resize: vertical; font-family: var(--f-mono); font-size: 12px; line-height: 1.5; }
+.cr-help.err { color: var(--pending); }
 .cr-back { position: fixed; inset: 0; z-index: 120; background: rgba(8, 16, 30, .62); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 .cr-box { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; max-width: 100%; max-height: 100%; overflow: auto; box-shadow: 0 12px 40px rgba(0, 0, 0, .3); font-family: var(--f-body); }
 .cr-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
@@ -501,6 +513,8 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
 (function () {
   var root = document.documentElement;
   var pristine = '<!doctype html>\n' + root.outerHTML;   /* standalone export source, before any change */
+  var IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
+  var PAGE_EN = (document.querySelector('a.lang') || {}).hreflang === 'ko';   /* the English page links to Korean */
   root.classList.add('st-wait');
   var waitTimer = setTimeout(function () { root.classList.remove('st-wait'); }, 1500);
 
@@ -639,9 +653,74 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     } else if (ci.grid.__colKey === k) { ci.grid.style.removeProperty('--cols'); ci.grid.__colKey = null; }
     return true;
   }
+  /* YouTube video in place of a picture. On the published website the video
+   * plays in the frame; inside claude.ai (where other sites cannot be
+   * embedded) the picture stays as a cover with a link that opens YouTube. */
+  function ytId(u) {
+    u = String(u || '').trim();
+    /* YouTube's "Embed" code (<iframe … src="https://www.youtube.com/embed/ID?si=…">):
+     * only the video id is taken from it; the pasted markup is never used. */
+    var src = u.match(/<iframe[^>]*\ssrc\s*=\s*["']([^"']+)["']/i);
+    if (src) u = src[1].replace(/&amp;/g, '&');
+    if (/^\/\//.test(u)) u = 'https:' + u;
+    if (/^[\w-]{11}$/.test(u)) return u;
+    try {
+      var x = new URL(u), h = x.hostname.replace(/^(www|m|music)\./, '');
+      if (h === 'youtu.be') { var p = x.pathname.slice(1, 12); return /^[\w-]{11}$/.test(p) ? p : null; }
+      if (/(^|\.)youtube(-nocookie)?\.com$/.test(h)) {
+        var v = x.searchParams.get('v'); if (v && /^[\w-]{11}$/.test(v)) return v;
+        var m = x.pathname.match(/\/(embed|shorts|live|v)\/([\w-]{11})/); if (m) return m[2];
+      }
+    } catch (e) {}
+    return null;
+  }
+  /* The video always plays embedded in the page. Where the page is not allowed
+   * to embed other sites (the claude.ai preview blocks it), the browser reports
+   * the block and the frame switches to a cover with a YouTube link. */
+  var embedBlocked = false;
+  document.addEventListener('securitypolicyviolation', function (e) {
+    if (embedBlocked || !/youtube/i.test(String(e.blockedURI || ''))) return;
+    embedBlocked = true;
+    Object.keys(frames).forEach(function (k) {
+      var old = frames[k].querySelector(':scope > .yt');
+      if (old) { old.remove(); applyImg(k); }
+    });
+  });
+  function applyVideo(fr, img, s) {
+    var id = typeof s.yt === 'string' && /^[\w-]{11}$/.test(s.yt) ? s.yt : null;
+    var old = fr.querySelector(':scope > .yt');
+    if (!id) { if (old) old.remove(); img.style.visibility = ''; return; }
+    if (old && old.getAttribute('data-yt') === id) return;
+    if (old) old.remove();
+    if (getComputedStyle(fr).position === 'static') fr.style.position = 'relative';
+    var box = document.createElement('div');
+    box.className = 'yt'; box.setAttribute('data-yt', id);
+    var label = PAGE_EN ? 'Play video' : '동영상 재생';
+    if (embedBlocked) {
+      var a = document.createElement('a');
+      a.className = 'yt-link'; a.href = 'https://www.youtube.com/watch?v=' + id; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', label + ' (YouTube)');
+      a.innerHTML = '<span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt-cap">' + (PAGE_EN ? 'Watch on YouTube' : 'YouTube에서 보기') + '</span>';
+      box.appendChild(a);
+    } else {
+      var f = document.createElement('iframe');
+      /* autoplay: browsers only start a video by itself when it is muted; the
+       * viewer can turn the sound on in the player. It loops like a showcase. */
+      f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&rel=0&playsinline=1';
+      f.title = label;
+      f.loading = 'lazy';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.appendChild(f);
+    }
+    img.style.visibility = '';
+    fr.insertBefore(box, fr.querySelector(':scope > .fr-ui'));
+  }
   function applyImg(k) {
     var img = imgEl(k), fr = frames[k]; if (!img) return;
     var s = state.images[k] || {};
+    applyVideo(fr, img, s);
     var src = safeSrc(s.src);
     img.src = src ? (localUrl[src] || src) : origSrc[k];
     img.style.objectFit = s.fit === 'cover' || s.fit === 'contain' ? s.fit : '';
@@ -667,7 +746,10 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
 
   var inClaude = !!(window.claude && typeof window.claude.use === 'function');
   function ready() { clearTimeout(waitTimer); root.classList.remove('st-wait'); }
-  fetch('site.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) {
+  /* A saved index.html carries its edits inside; then a site.json left beside
+   * it on a web server must not override them. */
+  var hasEmbedded = embedded && typeof embedded === 'object' && Object.keys(embedded).length > 0;
+  (hasEmbedded && !inClaude ? Promise.resolve(null) : fetch('site.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })).then(function (j) {
     if (j && typeof j === 'object' && Object.keys(j).length) { state = normalize(j); applyAll(); savedState = JSON.parse(JSON.stringify(state)); }
     ready();
   });
@@ -786,6 +868,43 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     if (fit) s.fit = fit;
     state.images[k] = s;
     applyImg(k); showSize(k); markDirty();
+  }
+
+  /* video dialog: paste a YouTube link */
+  function openVideo(k) {
+    var cur = (state.images[k] || {}).yt;
+    var dlg = document.createElement('div');
+    dlg.className = 'cr-back'; dlg.setAttribute('data-noncommentable', '');
+    dlg.innerHTML = '<form class="cr-box yt-form" role="dialog" aria-modal="true" aria-labelledby="yt-title">' +
+      '<div class="cr-head"><b id="yt-title">유튜브 동영상 연결</b></div>' +
+      '<label for="yt-url" class="yt-lab">유튜브 영상 주소 또는 퍼가기(임베드) 코드</label>' +
+      '<textarea id="yt-url" rows="3" autocomplete="off" spellcheck="false" placeholder="https://youtu.be/… 또는 유튜브 [공유 → 퍼가기]에서 복사한 &lt;iframe …&gt; 코드"></textarea>' +
+      '<p class="cr-help" id="yt-msg">사진 자리에 동영상이 들어갑니다. 공개 홈페이지에서는 그 자리에서 재생되고, claude.ai 미리보기에서는 사진 위에 \'YouTube에서 보기\' 버튼으로 보입니다. 사진은 동영상을 해제하면 다시 나옵니다.</p>' +
+      '<div class="cr-foot"><div class="cr-acts">' + (cur ? '<button type="button" id="yt-off">동영상 해제</button>' : '') + '</div>' +
+      '<div class="cr-acts"><button type="button" id="yt-cancel">취소</button><button type="submit" class="primary">연결</button></div></div></form>';
+    document.body.appendChild(dlg);
+    var input = dlg.querySelector('#yt-url'), msg = dlg.querySelector('#yt-msg');
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); dlg.querySelector('form').requestSubmit(); } });
+    if (cur) input.value = 'https://www.youtube.com/watch?v=' + cur;
+    function close() { document.removeEventListener('keydown', onKey); dlg.remove(); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    function set(id) {
+      var s = Object.assign({}, state.images[k]);
+      if (id) s.yt = id; else delete s.yt;
+      if (Object.keys(s).length) state.images[k] = s; else delete state.images[k];
+      applyImg(k); markDirty(); close();
+    }
+    dlg.querySelector('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var id = ytId(input.value);
+      if (!id) { msg.textContent = '유튜브 영상을 알아볼 수 없습니다. 영상 주소, 공유 버튼으로 복사한 주소(youtu.be/…), 또는 [공유 → 퍼가기]의 <iframe> 코드를 그대로 붙여 넣어 주세요.'; msg.classList.add('err'); input.focus(); return; }
+      set(id);
+    });
+    dlg.querySelector('#yt-cancel').addEventListener('click', close);
+    var off = dlg.querySelector('#yt-off'); if (off) off.addEventListener('click', function () { set(null); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    input.focus(); input.select();
   }
 
   /* crop dialog: pick the part of the picture to use */
@@ -933,7 +1052,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       ui = document.createElement('div'); ui.className = 'fr-ui'; ui.setAttribute('data-noncommentable', '');
       var id = 'ed-file-' + k;
       ui.innerHTML = '<div class="fr-tools"><label for="' + id + '">사진 바꾸기</label><input type="file" accept="image/*" id="' + id + '">' +
-        '<button type="button" data-a="crop">자르기</button><button type="button" data-a="eq" hidden>두 사진 같은 폭</button><button type="button" data-a="fit">맞춤 전환</button><button type="button" data-a="size">원래 크기</button><button type="button" data-a="img">원래 사진</button></div>' +
+        '<button type="button" data-a="yt">동영상</button><button type="button" data-a="crop">자르기</button><button type="button" data-a="eq" hidden>두 사진 같은 폭</button><button type="button" data-a="fit">맞춤 전환</button><button type="button" data-a="size">원래 크기</button><button type="button" data-a="img">원래 사진</button></div>' +
         '<div class="fr-h" title="드래그: 높이 조절"></div><div class="fr-w" title="드래그: 폭 조절"></div><span class="fr-size"></span>';
       fr.appendChild(ui);
       ui.querySelector('input').addEventListener('change', function (e) { pickFile(k, e.target.files[0]); e.target.value = ''; });
@@ -941,6 +1060,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
         var b = e.target.closest('button'); if (!b) return;
         e.preventDefault(); e.stopPropagation();
         if (b.getAttribute('data-a') === 'crop') { openCrop(k, imgEl(k).currentSrc || imgEl(k).src); return; }
+        if (b.getAttribute('data-a') === 'yt') { openVideo(k); return; }
         var s = state.images[k] = Object.assign({}, state.images[k]), a = b.getAttribute('data-a');
         if (a === 'fit') { var cur = s.fit || getComputedStyle(imgEl(k)).objectFit; s.fit = cur === 'cover' ? 'contain' : 'cover'; }
         else if (a === 'size') { delete s.h; delete s.w; delete s.eq; }
