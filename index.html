@@ -264,8 +264,10 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
 .fr-size { position: absolute; right: 6px; bottom: 6px; padding: 2px 6px; border-radius: 4px; background: rgba(15, 42, 82, .85); color: #fff; font-family: var(--f-mono); font-size: 11px; pointer-events: none; }
 .pic.fr .fr-tools button, .pic.fr .fr-tools label { padding: 4px 6px; font-size: 11px; }
 /* video in place of a picture */
-.yt { position: absolute; inset: 0; z-index: 2; }
-.yt iframe { width: 100%; height: 100%; border: 0; display: block; }
+/* the 16:9 player always covers its frame (like object-fit: cover), so no
+   black bands show whatever shape the frame has; the overflow is cropped */
+.yt { position: absolute; inset: 0; z-index: 2; overflow: hidden; container-type: size; }
+.yt iframe { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: max(100cqw, calc(100cqh * 16 / 9)); height: max(100cqh, calc(100cqw * 9 / 16)); border: 0; display: block; }
 .yt:has(.yt-link) { background: transparent; }
 .yt-link { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: #fff; text-decoration: none; background: rgba(8, 16, 30, .28); }
 .yt-link:hover { background: rgba(8, 16, 30, .4); }
@@ -761,7 +763,9 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     var hEl = cell ? img : fr, wEl = cell ? img : fr;
     var h = +s.h, w = +s.w;
     hEl.style.height = h > 0 ? h + 'px' : '';
-    if (!cell) fr.style.aspectRatio = h > 0 ? 'auto' : '';
+    /* a frame showing a video takes the video's 16:9 shape unless a height was set */
+    var yv = 'yt' in s ? s.yt : defaultYt[k], isVideo = typeof yv === 'string' && /^[\w-]{11}$/.test(yv);
+    if (!cell) fr.style.aspectRatio = h > 0 ? 'auto' : (isVideo ? '16 / 9' : '');
     if (applyCol(k, w, s.eq === true)) return;
     wEl.style.width = w > 0 ? w + 'px' : '';
     wEl.style.maxWidth = w > 0 ? '100%' : '';
