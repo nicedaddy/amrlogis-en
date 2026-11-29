@@ -198,6 +198,16 @@ table.spec td.pending { color: var(--pending); }
 .scroll-hint { display: none; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
 @media (max-width: 900px) { .scroll-hint { display: block; } }
 
+/* case videos */
+.cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+@media (max-width: 760px) { .cases { grid-template-columns: 1fr; } }
+.case { margin: 0; display: grid; gap: 12px; align-content: start; }
+.case .case-ph { aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--studio); }
+.case .case-ph img { width: 100%; height: 100%; object-fit: cover; }
+.case figcaption { display: grid; gap: 4px; }
+.case figcaption b { font-family: var(--f-display); font-size: 17px; font-weight: 600; color: var(--ink); }
+.case figcaption span { font-size: 15px; color: var(--muted); }
+
 /* contact */
 .contact { background: var(--band); color: var(--band-ink); }
 .contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; padding-block: 80px; align-items: center; }
@@ -299,6 +309,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       <a href="#lineup">Picking &amp; Lift</a>
       <a href="#s300">S300 Series</a>
       <a href="#specs">Specifications</a>
+      <a href="#cases" data-noedit>Case Videos</a>
       <a href="#contact" class="cta">Contact</a>
     </nav>
     <a class="lang" href="https://www.amrlogis.co.kr/" hreflang="ko" lang="ko" data-noedit aria-label="한국어 홈페이지">KO</a>
@@ -481,6 +492,25 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   </div>
 </section>
 
+<section class="band" id="cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Case videos</div>
+        <h2>See the robots at work</h2>
+        <p class="sec-intro">Watch order picking, box transfer and conveyor handover on real sites.</p>
+      </div>
+      <div class="idx" aria-hidden="true">05</div>
+    </div>
+    <div class="cases">
+      <figure class="case"><div class="ph case-ph"><img src="img/site-s200a.webp" alt="Pharmaceutical distribution center · Order picking" data-yt="qxyVpqGHPWA" width="1200" height="675" loading="lazy"></div><figcaption><b>Pharmaceutical distribution center · Order picking</b><span>Staff and order-picking AMRs pick and check each order together.</span></figcaption></figure>
+      <figure class="case"><div class="ph case-ph"><img src="img/hero.webp" alt="AMR order picking solution" data-yt="CkRobx5KfFU" width="1200" height="675" loading="lazy"></div><figcaption><b>AMR order picking solution</b><span>Several order-picking AMRs share the aisles and run the picking routes.</span></figcaption></figure>
+      <figure class="case"><div class="ph case-ph"><img src="img/op.webp" alt="S100L box picking and transfer" data-yt="cVfGBgBUKtE" width="1200" height="675" loading="lazy"></div><figcaption><b>S100L box picking and transfer</b><span>The robot drives under a station and lifts its top to hand over boxes.</span></figcaption></figure>
+      <figure class="case"><div class="ph case-ph"><img src="img/rh-hero.webp" alt="S300C conveyor loading and unloading (demo)" data-yt="rNv2grtrNW0" width="1200" height="675" loading="lazy"></div><figcaption><b>S300C conveyor loading and unloading (demo)</b><span>A roller-conveyor top loads and unloads boxes in this demonstration.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="contact" id="contact">
   <div class="wrap">
     <div>
@@ -573,7 +603,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       texts.push(el);
     });
   });
-  var imgs = [], frames = {}, origSrc = {};
+  var imgs = [], frames = {}, origSrc = {}, defaultYt = {};
   scope.forEach(function (sc) {
     sc.querySelectorAll('img').forEach(function (img) {
       var fr = img.closest('figure, .img, .ph, .photo, .pic');
@@ -581,6 +611,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       var k = 'i' + imgs.length;
       img.setAttribute('data-ik', k); fr.classList.add('fr'); fr.setAttribute('data-fk', k);
       frames[k] = fr; origSrc[k] = img.getAttribute('src');
+      if (/^[\w-]{11}$/.test(img.getAttribute('data-yt') || '')) defaultYt[k] = img.getAttribute('data-yt');
       imgs.push(img);
     });
   });
@@ -687,7 +718,9 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     });
   });
   function applyVideo(fr, img, s) {
-    var id = typeof s.yt === 'string' && /^[\w-]{11}$/.test(s.yt) ? s.yt : null;
+    var k0 = img.getAttribute('data-ik');
+    var v = 'yt' in s ? s.yt : defaultYt[k0];       /* "" = video turned off on a frame that has a built-in one */
+    var id = typeof v === 'string' && /^[\w-]{11}$/.test(v) ? v : null;
     var old = fr.querySelector(':scope > .yt');
     if (!id) { if (old) old.remove(); img.style.visibility = ''; return; }
     if (old && old.getAttribute('data-yt') === id) return;
@@ -872,7 +905,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
 
   /* video dialog: paste a YouTube link */
   function openVideo(k) {
-    var cur = (state.images[k] || {}).yt;
+    var cur0 = state.images[k] || {}, cur = 'yt' in cur0 ? cur0.yt : defaultYt[k];
     var dlg = document.createElement('div');
     dlg.className = 'cr-back'; dlg.setAttribute('data-noncommentable', '');
     dlg.innerHTML = '<form class="cr-box yt-form" role="dialog" aria-modal="true" aria-labelledby="yt-title">' +
@@ -891,7 +924,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     document.addEventListener('keydown', onKey);
     function set(id) {
       var s = Object.assign({}, state.images[k]);
-      if (id) s.yt = id; else delete s.yt;
+      if (id) { if (id === defaultYt[k]) delete s.yt; else s.yt = id; } else if (defaultYt[k]) s.yt = ''; else delete s.yt;
       if (Object.keys(s).length) state.images[k] = s; else delete state.images[k];
       applyImg(k); markDirty(); close();
     }
