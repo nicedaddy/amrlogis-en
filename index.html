@@ -148,6 +148,9 @@ section.band.alt { background: var(--mist); }
 .card h3 { font-family: var(--f-mono); font-size: 24px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
 .card p { font-size: 15px; color: var(--muted); }
 .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.card .more { align-self: flex-start; margin-top: auto; padding-top: 12px; font-size: 14px; font-weight: 600; color: var(--signal); text-decoration: none; }
+.card .tags + .more { margin-top: 0; }
+.card .more:hover { text-decoration: underline; text-underline-offset: 3px; }
 .card .tags span { font-family: var(--f-mono); font-size: 12px; font-weight: 500; padding: 3px 8px; border-radius: 4px; background: var(--mist); color: var(--ink); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 
 .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
@@ -375,10 +378,10 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       <div class="idx" aria-hidden="true">02</div>
     </div>
     <div class="cards c4">
-      <article class="card"><div class="img"><img src="img/s100a.webp" alt="S100A" width="340" height="272" loading="lazy"></div><div class="body"><div class="kind">Order picking · Compact</div><h3>S100A</h3><p>The base model: three shelves and an operator station on a compact base, for picking in narrow aisles.</p><div class="tags"><span>80 kg</span><span>1.2 m/s</span></div></div></article>
-      <article class="card"><div class="img"><img src="img/s200a.jpg" alt="S200A" width="945" height="972" loading="lazy"></div><div class="body"><div class="kind">Order picking · Pharmaceuticals</div><h3>S200A</h3><p>Nine boxes on 3 × 3 shelves, each checked by weight, barcode and RFID. In service at a pharmaceutical wholesale warehouse.</p><div class="tags"><span>100 kg</span><span>9 boxes</span></div></div></article>
-      <article class="card"><div class="img"><img src="img/s250a.jpg" alt="S250A" width="1063" height="972" loading="lazy"></div><div class="body"><div class="kind">Order picking · Wide base</div><h3>S250A</h3><p>A wide base supports the full shelf width, up to 150 kg. Pharmaceuticals, F&amp;B and cosmetics.</p><div class="tags"><span>150 kg</span><span>1.2 m/s</span></div></div></article>
-      <article class="card"><div class="img"><img src="img/s100l.webp" alt="S100L" width="340" height="255" loading="lazy"></div><div class="body"><div class="kind">Box lift · Process transfer</div><h3>S100L</h3><p>A wirelessly charged AMR that drives under a station and lifts its top 100 mm to pick up or hand over boxes and totes.</p><div class="tags"><span>Lift 100 mm</span><span>1.7 m/s</span></div></div></article>
+      <article class="card"><div class="img"><img src="img/s100a.webp" alt="S100A" width="340" height="272" loading="lazy"></div><div class="body"><div class="kind">Order picking · Compact</div><h3>S100A</h3><p>The base model: three shelves and an operator station on a compact base, for picking in narrow aisles.</p><div class="tags"><span>80 kg</span><span>1.2 m/s</span></div><a class="more" href="s100a.html" data-noedit>Learn more <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s200a.jpg" alt="S200A" width="945" height="972" loading="lazy"></div><div class="body"><div class="kind">Order picking · Pharmaceuticals</div><h3>S200A</h3><p>Nine boxes on 3 × 3 shelves, each checked by weight, barcode and RFID. In service at a pharmaceutical wholesale warehouse.</p><div class="tags"><span>100 kg</span><span>9 boxes</span></div><a class="more" href="s200a.html" data-noedit>Learn more <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s250a.jpg" alt="S250A" width="1063" height="972" loading="lazy"></div><div class="body"><div class="kind">Order picking · Wide base</div><h3>S250A</h3><p>A wide base supports the full shelf width, up to 150 kg. Pharmaceuticals, F&amp;B and cosmetics.</p><div class="tags"><span>150 kg</span><span>1.2 m/s</span></div><a class="more" href="s250a.html" data-noedit>Learn more <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s100l.webp" alt="S100L" width="340" height="255" loading="lazy"></div><div class="body"><div class="kind">Box lift · Process transfer</div><h3>S100L</h3><p>A wirelessly charged AMR that drives under a station and lifts its top 100 mm to pick up or hand over boxes and totes.</p><div class="tags"><span>Lift 100 mm</span><span>1.7 m/s</span></div><a class="more" href="s100l.html" data-noedit>Learn more <span aria-hidden="true">→</span></a></div></article>
     </div>
     <div class="points">
       <div class="feat"><h3>Operator station</h3><p>A touchscreen shows AMR PharmOMS, and a handheld scanner checks each item.</p></div>
@@ -403,12 +406,12 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       <div class="idx" aria-hidden="true">03</div>
     </div>
     <div class="cards c3">
-      <article class="card"><div class="img"><img src="img/s300l.webp" alt="S300L" width="462" height="258" loading="lazy"></div><div class="body"><div class="kind">Lift</div><h3>S300L</h3><p>Drives under racks and carts and lifts up to 200 kg with a 100 mm top lift.</p></div></article>
-      <article class="card"><div class="img"><img src="img/s300r.jpg" alt="S300R" width="1400" height="766" loading="lazy"></div><div class="body"><div class="kind">Flat platform</div><h3>S300R</h3><p>A perforated mounting plate top for cart frames, shelves or your own top module.</p></div></article>
-      <article class="card"><div class="img"><img src="img/s300c.webp" alt="S300C" width="462" height="260" loading="lazy"></div><div class="body"><div class="kind">Conveyor</div><h3>S300C</h3><p>A roller conveyor top that exchanges boxes and totes with conveyor lines and stations automatically.</p></div></article>
-      <article class="card"><div class="img"><img src="img/s300rca.webp" alt="S300RCA" width="462" height="288" loading="lazy"></div><div class="body"><div class="kind">Cobot + AI vision</div><h3>S300RCA</h3><p>Carries a Doosan A0912 or FAIRINO FR5, FR10 or FR16 for precise mobile picking.</p></div></article>
-      <article class="card"><div class="img"><img src="img/s300rm.webp" alt="S300R-AMMR" width="462" height="365" loading="lazy"></div><div class="body"><div class="kind">Mobile manipulator</div><h3>S300R-AMMR</h3><p>A 6-axis cobot with an end-effector 3D camera for picking and machine tending on the move.</p></div></article>
-      <article class="card"><div class="img"><img src="img/s300rh.jpg" alt="S300R-Humanoid" width="1134" height="993" loading="lazy"></div><div class="body"><div class="kind">Dual-arm humanoid</div><h3>S300R-Humanoid</h3><p>Two 7-axis arms with robot hands on a 1,200 mm lift, working with both hands at human workbenches.</p></div></article>
+      <article class="card"><div class="img"><img src="img/s300l.webp" alt="S300L" width="462" height="258" loading="lazy"></div><div class="body"><div class="kind">Lift</div><h3>S300L</h3><p>Drives under racks and carts and lifts up to 200 kg with a 100 mm top lift.</p><a class="more" href="s300l.html" data-noedit>Learn more <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s300r.jpg" alt="S300R" width="1400" height="766" loading="lazy"></div><div class="body"><div class="kind">Flat platform</div><h3>S300R</h3><p>A perforated mounting plate top for cart frames, shelves or your own top module.</p><a class="more" href="s300r.html" data-noedit>Learn more <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s300c.webp" alt="S300C" width="462" height="260" loading="lazy"></div><div class="body"><div class="kind">Conveyor</div><h3>S300C</h3><p>A roller conveyor top that exchanges boxes and totes with conveyor lines and stations automatically.</p><a class="more" href="s300c.html" data-noedit>Learn more <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s300rca.webp" alt="S300RCA" width="462" height="288" loading="lazy"></div><div class="body"><div class="kind">Cobot + AI vision</div><h3>S300RCA</h3><p>Carries a Doosan A0912 or FAIRINO FR5, FR10 or FR16 for precise mobile picking.</p><a class="more" href="s300rca.html" data-noedit>Learn more <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s300rm.webp" alt="S300R-AMMR" width="462" height="365" loading="lazy"></div><div class="body"><div class="kind">Mobile manipulator</div><h3>S300R-AMMR</h3><p>A 6-axis cobot with an end-effector 3D camera for picking and machine tending on the move.</p><a class="more" href="s300r-ammr.html" data-noedit>Learn more <span aria-hidden="true">→</span></a></div></article>
+      <article class="card"><div class="img"><img src="img/s300rh.jpg" alt="S300R-Humanoid" width="1134" height="993" loading="lazy"></div><div class="body"><div class="kind">Dual-arm humanoid</div><h3>S300R-Humanoid</h3><p>Two 7-axis arms with robot hands on a 1,200 mm lift, working with both hands at human workbenches.</p><a class="more" href="s300r-humanoid.html" data-noedit>Learn more <span aria-hidden="true">→</span></a></div></article>
     </div>
 
     <div class="flow">
@@ -547,12 +550,18 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   var pristine = '<!doctype html>\n' + root.outerHTML;   /* standalone export source, before any change */
   var IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
   var PAGE_EN = (document.querySelector('a.lang') || {}).hreflang === 'ko';   /* the English page links to Korean */
+  /* Per-page files. The home page keeps its edits in site.json and its videos in
+   * videos.json; a product page sets window.SITE_CFG = { state: 's100l.json', videos: null, self: 's100l.html' }. */
+  var CFG = window.SITE_CFG || {};
+  var STATE_FILE = CFG.state || 'site.json';
+  var VIDEOS_FILE = 'videos' in CFG ? CFG.videos : 'videos.json';
+  var SELF = CFG.self || 'index.html';
   root.classList.add('st-wait');
   var waitTimer = setTimeout(function () { root.classList.remove('st-wait'); }, 1500);
 
   /* ---- menu + spec tabs ---- */
   var top = document.getElementById('top'), menuBtn = document.getElementById('menu-btn');
-  menuBtn.addEventListener('click', function () {
+  if (menuBtn) menuBtn.addEventListener('click', function () {
     var open = top.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -560,10 +569,10 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   document.querySelectorAll('#nav a').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (editing) { e.preventDefault(); return; }
-      top.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
+      if (top) top.classList.remove('open'); if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     });
   });
-  document.querySelectorAll('.hero-groups a, .brand, .lang').forEach(function (a) { a.addEventListener('click', function (e) { if (editing) e.preventDefault(); }); });
+  document.querySelectorAll('.models a, .crumb a, .other, .spec-links a, .contact a.btn, .top .cta, .hero-groups a, .brand, .lang, .card .more').forEach(function (a) { a.addEventListener('click', function (e) { if (editing) e.preventDefault(); }); });
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   function selectTab(t) {
     tabs.forEach(function (x) {
@@ -830,8 +839,8 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   /* A saved index.html carries its edits inside; then a site.json left beside
    * it on a web server must not override them. */
   var hasEmbedded = embedded && typeof embedded === 'object' && Object.keys(embedded).length > 0;
-  var siteP = hasEmbedded && !inClaude ? Promise.resolve(null) : fetch('site.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-  var videosP = fetch('videos.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  var siteP = hasEmbedded && !inClaude ? Promise.resolve(null) : fetch(STATE_FILE, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  var videosP = VIDEOS_FILE ? fetch(VIDEOS_FILE, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null);
   Promise.all([siteP, videosP]).then(function (res) {
     var j = res[0];
     if (j && typeof j === 'object' && Object.keys(j).length) { state = normalize(j); savedState = JSON.parse(JSON.stringify(state)); }
@@ -977,10 +986,12 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     document.addEventListener('keydown', onKey);
     function set(id) {
       var s = Object.assign({}, state.images[k]);
-      delete s.yt;                                   /* the video lives in videos.json */
+      if (VIDEOS_FILE) {
+        delete s.yt;                                 /* the video lives in videos.json */
+        videos[slotOf[k]] = id || '';
+        videosDirty = true;
+      } else if (id) { if (id === defaultYt[k]) delete s.yt; else s.yt = id; } else if (defaultYt[k]) s.yt = ''; else delete s.yt;
       if (Object.keys(s).length) state.images[k] = s; else delete state.images[k];
-      videos[slotOf[k]] = id || '';
-      videosDirty = true;
       applyImg(k); markDirty(); close();
     }
     dlg.querySelector('form').addEventListener('submit', function (e) {
@@ -1184,11 +1195,11 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     $('ed-toggle').hidden = on;
     $('ed-save').hidden = !on; $('ed-cancel').hidden = !on; $('ed-help').hidden = !on;
     $('ed-export').hidden = !on || !inClaude || !downloads;
-    $('ed-save').textContent = inClaude ? '저장' : 'index.html로 저장';
+    $('ed-save').textContent = inClaude ? '저장' : SELF + '로 저장';
     $('ed-save').disabled = inClaude && !dirty;
     if (!on) status('');
   }
-  $('ed-toggle').addEventListener('click', function () { setEditing(true); status(inClaude ? '편집 중입니다.' : '편집 중입니다. 다 고친 뒤 index.html로 저장해 웹서버에 올리세요.'); });
+  $('ed-toggle').addEventListener('click', function () { setEditing(true); status(inClaude ? '편집 중입니다.' : '편집 중입니다. 다 고친 뒤 ' + SELF + '로 저장해 웹서버에 올리세요.'); });
   $('ed-cancel').addEventListener('click', function () {
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     state = normalize(savedState); videos = JSON.parse(JSON.stringify(savedVideos)); videosDirty = false;
@@ -1217,7 +1228,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   }
   function sourceText() {
     if (!inClaude) return Promise.resolve(pristine);
-    return fetch('index.html', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); });
+    return fetch(SELF, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); });
   }
   function buildStandalone() {
     return Promise.all([sourceText(), inlineUploads(state)]).then(function (v) {
@@ -1232,21 +1243,21 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     status('파일을 만드는 중…');
     buildStandalone().then(function (html) {
       if (inClaude) {
-        return downloads.save({ filename: 'index.html', data: new Blob([html], { type: 'text/html' }) }).then(function () {
-          status('index.html을 받았습니다. 압축 파일의 index.html과 바꿔 올리세요.');
+        return downloads.save({ filename: SELF, data: new Blob([html], { type: 'text/html' }) }).then(function () {
+          status(SELF + '을 받았습니다. 압축 파일의 같은 이름 파일과 바꿔 올리세요.');
         }, function (err) { status(err && err.code === 'declined' ? '받기를 취소했습니다.' : '파일을 받을 수 없습니다.', err && err.code !== 'declined'); });
       }
       var a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = 'index.html';
+      a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = SELF;
       document.body.appendChild(a); a.click(); a.remove();
-      var vids = videosDirty;
+      var vids = videosDirty && !!VIDEOS_FILE;
       if (vids) setTimeout(function () {
         var b = document.createElement('a');
         b.href = URL.createObjectURL(new Blob([videosFile()], { type: 'application/json' })); b.download = 'videos.json';
         document.body.appendChild(b); b.click(); b.remove();
       }, 400);
       dirty = false; videosDirty = false; savedState = JSON.parse(JSON.stringify(state)); savedVideos = JSON.parse(JSON.stringify(videos));
-      status(vids ? 'index.html과 videos.json을 저장했습니다. 웹서버의 두 파일을 바꾸면 반영됩니다.' : 'index.html을 저장했습니다. 웹서버의 index.html과 바꾸면 반영됩니다.');
+      status(vids ? SELF + '과 videos.json을 저장했습니다. 웹서버의 두 파일을 바꾸면 반영됩니다.' : SELF + '을 저장했습니다. 웹서버의 같은 이름 파일과 바꾸면 반영됩니다.');
     }).catch(function () { status('파일을 만들지 못했습니다. 페이지를 새로 고친 뒤 다시 해 보세요.', true); });
   }
   $('ed-export').addEventListener('click', downloadStandalone);
@@ -1256,8 +1267,8 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     if (!inClaude) { downloadStandalone(); return; }
     if (saving || !dirty) return;
     saving = true; $('ed-save').disabled = true; status('저장하는 중…');
-    var files = { 'site.json': { content: stateJSON(state), contentType: 'application/json' } };
-    if (videosDirty) files['videos.json'] = { content: videosFile(), contentType: 'application/json' };
+    var files = {}; files[STATE_FILE] = { content: stateJSON(state), contentType: 'application/json' };
+    if (videosDirty && VIDEOS_FILE) files[VIDEOS_FILE] = { content: videosFile(), contentType: 'application/json' };
     Object.keys(pending).forEach(function (p) {
       if (JSON.stringify(state.images).indexOf('"' + p + '"') >= 0) files[p] = pending[p];
     });

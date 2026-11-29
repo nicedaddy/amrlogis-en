@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S300C · AMR Labs</title>
+<meta name="description" content="S300C — Hands boxes and totes over by roller conveyor">
+<link rel="canonical" href="https://www.amrlogis.com/s300c.html">
+<link rel="alternate" hreflang="ko" href="https://www.amrlogis.co.kr/s300c.html">
+<link rel="alternate" hreflang="en" href="https://www.amrlogis.com/s300c.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root {
+  --navy: #0f2a52; --signal: #2f6fdd; --ink: #161b24; --muted: #5b6b84; --line: #d5deeb;
+  --bg: #ffffff; --mist: #f2f4f8; --studio: #f2f3f6; --card: #ffffff; --head-bg: rgba(255,255,255,.92);
+  --band: #0f2a52; --band-ink: #ffffff; --band-muted: #b9c8e0; --row-head: #e3ebf6; --row-sub: #eff4fb;
+  --logo-filter: none;
+  --f-display: "IBM Plex Sans KR", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy: #9db9ec; --signal: #6c9cf0; --ink: #e6ebf3; --muted: #9aa8bf; --line: #2a3850;
+    --bg: #0d1420; --mist: #121b2a; --studio: #e9ecf1; --card: #162133; --head-bg: rgba(13,20,32,.9);
+    --band: #0a1d3b; --band-ink: #ffffff; --band-muted: #9fb3d4; --row-head: #1c2a42; --row-sub: #18243a;
+    --logo-filter: brightness(0) invert(1); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --navy: #9db9ec; --signal: #6c9cf0; --ink: #e6ebf3; --muted: #9aa8bf; --line: #2a3850;
+  --bg: #0d1420; --mist: #121b2a; --studio: #e9ecf1; --card: #162133; --head-bg: rgba(13,20,32,.9);
+  --band: #0a1d3b; --band-ink: #ffffff; --band-muted: #9fb3d4; --row-head: #1c2a42; --row-sub: #18243a;
+  --logo-filter: brightness(0) invert(1); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.3; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
+
+.top { position: sticky; top: 0; z-index: 50; background: var(--head-bg); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 20px; height: 64px; }
+.brand img { height: 22px; width: auto; filter: var(--logo-filter); }
+.models { display: flex; gap: 4px; margin-left: auto; }
+.models a { text-decoration: none; font-family: var(--f-mono); font-size: 14px; font-weight: 600; color: var(--muted); padding: 8px 12px; border-radius: 6px; }
+.models a:hover { color: var(--ink); background: var(--mist); }
+.models a[aria-current="page"] { color: var(--signal); background: var(--mist); }
+.top .cta { text-decoration: none; font-size: 14px; font-weight: 500; color: #fff; background: var(--signal); padding: 8px 14px; border-radius: 6px; white-space: nowrap; }
+@media (max-width: 600px) { .top .cta { display: none; } .models a { padding: 8px 8px; font-size: 13px; } }
+
+.crumb { font-size: 14px; color: var(--muted); padding-block: 20px 0; }
+.crumb a { color: var(--muted); text-underline-offset: 3px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; padding-block: 28px 64px; }
+.eyebrow { font-family: var(--f-mono); font-size: 13px; font-weight: 600; letter-spacing: .06em; color: var(--signal); }
+.hero h1 { font-family: var(--f-mono); font-size: clamp(44px, 6vw, 72px); font-weight: 600; letter-spacing: -.02em; margin: 10px 0 6px; }
+.hero .lead { font-family: var(--f-display); font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; color: var(--ink); }
+.hero .desc { font-size: 17px; color: var(--muted); margin-top: 16px; max-width: 34em; }
+.keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-top: 28px; }
+.keys div { background: var(--card); padding: 14px 16px; display: grid; gap: 2px; }
+.keys dt { font-size: 13px; color: var(--muted); }
+.keys dd { margin: 0; font-family: var(--f-mono); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.viewer { display: grid; gap: 12px; }
+.viewer .main { background: var(--studio); border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 3; }
+.viewer .main img { width: 100%; height: 100%; object-fit: contain; }
+.thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.thumbs button { padding: 0; border: 2px solid transparent; border-radius: 6px; background: var(--studio); cursor: pointer; aspect-ratio: 4 / 3; overflow: hidden; }
+.thumbs button[aria-pressed="true"] { border-color: var(--signal); }
+.thumbs img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 32px; } .hero .viewer { order: -1; } }
+
+section.band { padding-block: 72px; }
+section.band.alt { background: var(--mist); }
+.sec-title { font-size: clamp(24px, 3vw, 32px); font-weight: 700; margin: 8px 0 28px; }
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+.group { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 24px; }
+.group.accent { border-color: var(--signal); }
+.group h3 { font-size: 15px; font-weight: 600; color: var(--signal); margin-bottom: 14px; }
+.group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.group li { position: relative; padding-left: 16px; font-size: 15px; }
+.group li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--signal); }
+
+.site { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.site figure { margin: 0; display: grid; gap: 10px; }
+.site .ph { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--studio); }
+.site .ph img { width: 100%; height: 100%; object-fit: cover; }
+.site figcaption { font-size: 14px; color: var(--muted); }
+.yt { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+.yt iframe { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: max(100cqw, calc(100cqh * 16 / 9)); height: max(100cqh, calc(100cqw * 9 / 16)); border: 0; }
+.yt-link { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: #fff; text-decoration: none; background: rgba(8, 16, 30, .3); }
+.yt-play { width: 60px; height: 42px; border-radius: 12px; background: #e62117; display: grid; place-items: center; }
+.yt-cap { font-size: 13px; font-weight: 500; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+@media (max-width: 760px) { .site { grid-template-columns: 1fr; } }
+
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+table.spec { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15px; font-variant-numeric: tabular-nums; }
+table.spec th, table.spec td { border-bottom: 1px solid var(--line); padding: 12px 16px; text-align: left; vertical-align: top; }
+table.spec tr:last-child > * { border-bottom: 0; }
+table.spec th { width: 30%; background: var(--row-sub); color: var(--ink); font-weight: 500; }
+.spec-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 16px; font-size: 14px; }
+.spec-links a { color: var(--signal); text-underline-offset: 3px; }
+.note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+.others { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.other { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+.other:hover { border-color: var(--signal); }
+.other .t { background: var(--studio); border-radius: 4px; aspect-ratio: 4 / 3; overflow: hidden; }
+.other .t img { width: 100%; height: 100%; object-fit: contain; }
+.other b { font-family: var(--f-mono); font-size: 18px; display: block; }
+.other span { font-size: 14px; color: var(--muted); }
+
+.contact { background: var(--band); color: var(--band-ink); }
+.contact .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-block: 56px; }
+.contact h2 { font-size: clamp(22px, 2.8vw, 30px); }
+.contact p { color: var(--band-muted); margin-top: 8px; }
+.contact a.btn { text-decoration: none; background: #fff; color: #0f2a52; font-weight: 600; padding: 12px 20px; border-radius: 6px; }
+footer { background: var(--band); color: var(--band-muted); border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; }
+footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+.models { overflow-x: auto; scrollbar-width: none; }
+.models::-webkit-scrollbar { display: none; }
+.models a { white-space: nowrap; }
+@media (max-width: 900px) { .top .wrap { gap: 12px; } }
+.thumbs { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
+.feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+.feat-card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 24px; }
+.feat-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+.feat-card p { font-size: 15px; color: var(--muted); }
+.feat-card.accent { border-color: var(--signal); }
+.lineup { margin-top: 28px; }
+.lineup .table-scroll table { min-width: 720px; }
+.lineup th, .lineup td { text-align: center !important; }
+.lineup table.spec { table-layout: fixed; }
+.lineup table.spec th, .lineup table.spec td { width: auto; }
+.lineup table.spec tr > :first-child { width: 24%; }
+.lineup thead th { background: var(--row-head); color: var(--navy); font-weight: 600; }
+.lineup tbody th { text-align: left !important; }
+.site > figure:only-child { grid-column: 1 / -1; width: min(100%, 860px); }
+.flow { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: center; margin-top: 40px; }
+.flow .ph { aspect-ratio: 1800 / 818; border-radius: 6px; overflow: hidden; background: var(--studio); }
+.flow .ph img { width: 100%; height: 100%; object-fit: cover; }
+.flow h3 { font-size: 20px; font-weight: 700; }
+.flow .sub { color: var(--muted); font-size: 15px; margin: 4px 0 14px; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: st; }
+.steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.steps li::before { counter-increment: st; content: counter(st); grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; background: var(--signal); color: #fff; font-family: var(--f-mono); font-weight: 600; font-size: 13px; display: grid; place-items: center; }
+.steps b { font-family: var(--f-mono); font-size: 15px; }
+.steps span { font-size: 15px; color: var(--muted); }
+@media (max-width: 900px) { .flow { grid-template-columns: 1fr; } }
+.apps { margin-top: 24px; font-size: 15px; color: var(--muted); }
+.apps b { color: var(--ink); font-weight: 600; margin-right: 8px; }
+
+.lang { flex: 0 0 auto; font-family: var(--f-mono); font-size: 13px; font-weight: 600; letter-spacing: .04em; text-decoration: none; color: var(--ink); padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+.lang:hover { border-color: var(--signal); color: var(--signal); }
+
+.thumb-ph { display: block; width: 100%; height: 100%; }
+body { word-break: normal; }
+/* ---- in-page editor (shown only to people who can edit) ---- */
+.st-wait body > header, .st-wait body > main, .st-wait body > footer { visibility: hidden; }
+.ed-bar { position: fixed; z-index: 90; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; max-width: calc(100vw - 32px); padding: 8px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(15, 42, 82, .18); font-family: var(--f-body); font-size: 14px; }
+.ed-bar[hidden] { display: none; }
+[hidden] { display: none !important; }
+.ed-bar button, .ed-tools button, .fr-tools button, .fr-tools label { font: inherit; font-size: 13px; font-weight: 500; line-height: 1; padding: 9px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.ed-bar button.primary { background: var(--signal); border-color: var(--signal); color: #fff; }
+.ed-bar button:disabled { opacity: .5; cursor: default; }
+.ed-status { padding: 0 6px; color: var(--muted); font-size: 13px; max-width: 26em; }
+.ed-status.err { color: var(--pending); }
+.ed-help { flex-basis: 100%; text-align: right; color: var(--muted); font-size: 12px; padding: 0 6px; }
+
+.editing [data-ek] { outline: 1px dashed rgba(47, 111, 221, .55); outline-offset: 2px; border-radius: 2px; cursor: text; }
+.editing [data-ek]:hover { outline-color: var(--signal); }
+.editing [data-ek]:focus { outline: 2px solid var(--signal); background: rgba(47, 111, 221, .07); }
+.editing .hero [data-ek]:focus, .editing .contact [data-ek]:focus { background: rgba(255, 255, 255, .08); }
+.editing a[data-ek] { text-decoration: none; }
+
+.ed-tools { position: fixed; z-index: 95; display: flex; gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 16px rgba(15, 42, 82, .2); }
+.ed-tools[hidden] { display: none; }
+.ed-tools { flex-direction: column; max-width: calc(100vw - 16px); }
+.ed-tools .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.ed-tools .sw { width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 2px solid var(--line); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+.ed-tools .sw[aria-pressed="true"] { outline: 2px solid var(--signal); outline-offset: 2px; }
+.ed-tools .pick { position: relative; font-size: 13px; font-weight: 500; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--line); cursor: pointer; white-space: nowrap; }
+.ed-tools .pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.ed-tools .sz { align-self: center; min-width: 3.4em; text-align: center; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+
+.editing .fr { position: relative; }
+.fr-ui { position: absolute; inset: 0; z-index: 20; pointer-events: none; outline: 2px dashed rgba(47, 111, 221, .7); outline-offset: -2px; }
+.fr-tools { position: absolute; top: 6px; left: 6px; display: flex; flex-wrap: wrap; gap: 4px; pointer-events: auto; max-width: calc(100% - 12px); }
+.fr-tools button, .fr-tools label { padding: 6px 8px; font-size: 12px; background: rgba(255, 255, 255, .94); color: #161b24; border-color: #d5deeb; }
+.fr-tools input { display: none; }
+@media (hover: hover) { .fr-tools { opacity: 0; transition: opacity 120ms; } .fr:hover .fr-tools, .fr:focus-within .fr-tools { opacity: 1; } }
+.fr-h, .fr-w { position: absolute; pointer-events: auto; background: var(--signal); border: 2px solid #fff; border-radius: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); touch-action: none; }
+.fr-h { left: 50%; bottom: 4px; width: 56px; height: 14px; transform: translateX(-50%); cursor: ns-resize; }
+.fr-w.left { right: auto; left: 4px; }
+.fr-w[hidden] { display: none; }
+.fr-w { right: 4px; top: 50%; width: 14px; height: 56px; transform: translateY(-50%); cursor: ew-resize; }
+.fr-size { position: absolute; right: 6px; bottom: 6px; padding: 2px 6px; border-radius: 4px; background: rgba(15, 42, 82, .85); color: #fff; font-family: var(--f-mono); font-size: 11px; pointer-events: none; }
+.pic.fr .fr-tools button, .pic.fr .fr-tools label { padding: 4px 6px; font-size: 11px; }
+/* video in place of a picture */
+/* the 16:9 player always covers its frame (like object-fit: cover), so no
+   black bands show whatever shape the frame has; the overflow is cropped */
+.yt { position: absolute; inset: 0; z-index: 2; overflow: hidden; container-type: size; }
+.yt iframe { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: max(100cqw, calc(100cqh * 16 / 9)); height: max(100cqh, calc(100cqw * 9 / 16)); border: 0; display: block; }
+.yt:has(.yt-link) { background: transparent; }
+.yt-link { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: #fff; text-decoration: none; background: rgba(8, 16, 30, .28); }
+.yt-link:hover { background: rgba(8, 16, 30, .4); }
+.yt-play { width: 60px; height: 42px; border-radius: 12px; background: #e62117; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+.yt-cap { font-size: 13px; font-weight: 500; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.yt-lab { font-size: 13px; font-weight: 500; }
+.yt-form input, .yt-form textarea { font: inherit; font-size: 14px; width: min(560px, 80vw); padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.yt-form textarea { resize: vertical; font-family: var(--f-mono); font-size: 12px; line-height: 1.5; }
+.cr-help.err { color: var(--pending); }
+.cr-back { position: fixed; inset: 0; z-index: 120; background: rgba(8, 16, 30, .62); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.cr-box { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; max-width: 100%; max-height: 100%; overflow: auto; box-shadow: 0 12px 40px rgba(0, 0, 0, .3); font-family: var(--f-body); }
+.cr-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.cr-head b { font-size: 16px; }
+.cr-info { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.cr-stage { position: relative; justify-self: center; background: repeating-conic-gradient(#e7eaf0 0 25%, #f6f7fa 0 50%) 0 0 / 16px 16px; user-select: none; touch-action: none; }
+.cr-stage img { width: 100%; height: 100%; display: block; pointer-events: none; }
+.cr-sel { position: absolute; box-shadow: 0 0 0 9999px rgba(8, 16, 30, .55); outline: 2px solid #fff; cursor: move; touch-action: none; }
+.cr-stage { overflow: hidden; }
+.cr-sel i { position: absolute; width: 18px; height: 18px; background: var(--signal); border: 2px solid #fff; border-radius: 3px; }
+.cr-sel i[data-c="nw"] { left: -9px; top: -9px; cursor: nwse-resize; }
+.cr-sel i[data-c="ne"] { right: -9px; top: -9px; cursor: nesw-resize; }
+.cr-sel i[data-c="sw"] { left: -9px; bottom: -9px; cursor: nesw-resize; }
+.cr-sel i[data-c="se"] { right: -9px; bottom: -9px; cursor: nwse-resize; }
+.cr-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.cr-ratios, .cr-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.cr-box button { font: inherit; font-size: 13px; font-weight: 500; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.cr-box button[aria-pressed="true"] { border-color: var(--signal); color: var(--signal); background: rgba(47, 111, 221, .08); }
+.cr-box button.primary { background: var(--signal); border-color: var(--signal); color: #fff; }
+.cr-help { margin: 0; font-size: 12px; color: var(--muted); max-width: 60ch; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html" aria-label="AMR Labs home"><img src="img/logo.png" alt="AMR Labs" width="128" height="22"></a><nav class="models" aria-label="S300 platform series models"><a href="s300r.html" data-noedit>S300R</a><a href="s300c.html" data-noedit aria-current="page">S300C</a><a href="s300l.html" data-noedit>S300L</a><a href="s300rca.html" data-noedit>S300RCA</a><a href="s300r-ammr.html" data-noedit>S300R-AMMR</a><a href="s300r-humanoid.html" data-noedit>S300R-Humanoid</a></nav><a class="cta" href="index.html#contact">Contact</a><a class="lang" href="https://www.amrlogis.co.kr/s300c.html" hreflang="ko" lang="ko" data-noedit aria-label="한국어 페이지">KO</a></div></header>
+<main>
+<div class="wrap crumb"><a href="index.html">Home</a> › <a href="index.html#s300">S300 platform series</a> › S300C</div>
+<section class="wrap hero"><div><div class="eyebrow">S300 · Conveyor AMR</div><h1>S300C</h1><p class="lead">Hands boxes and totes over by roller conveyor</p><p class="desc">A wirelessly charged AMR with a roller-conveyor top that exchanges boxes and totes with conveyor lines and stations automatically. It shares the S300 chassis and fleet software.</p><dl class="keys"><div><dt>Payload</dt><dd>300 kg</dd></div><div><dt>Top speed</dt><dd>1.5 m/s</dd></div><div><dt>Run time</dt><dd>Up to 5 h</dd></div><div><dt>Top module</dt><dd>Roller conveyor</dd></div></dl></div><div class="viewer"><div class="main"><img id="main-img" src="img/p/s300c-1.webp" alt="S300C conveyor top" width="1400" height="1050"></div><div class="thumbs" style="--n:3"><button type="button" data-src="img/p/s300c-1.webp" data-alt="S300C conveyor top" aria-pressed="true" aria-label="Show S300C conveyor top"><span class="ph thumb-ph"><img src="img/p/s300c-1.webp" alt="S300C conveyor top" loading="lazy"></span></button><button type="button" data-src="img/p/s300c-2.webp" data-alt="S300C, front" aria-pressed="false" aria-label="Show S300C, front"><span class="ph thumb-ph"><img src="img/p/s300c-2.webp" alt="S300C, front" loading="lazy"></span></button><button type="button" data-src="img/p/s300c-3.webp" data-alt="S300C, side, with charger" aria-pressed="false" aria-label="Show S300C, side, with charger"><span class="ph thumb-ph"><img src="img/p/s300c-3.webp" alt="S300C, side, with charger" loading="lazy"></span></button></div></div></section>
+<section class="band alt"><div class="wrap"><div class="eyebrow">Key features</div><h2 class="sec-title">How the S300C is built</h2><div class="feats"><div class="feat-card accent"><h3>Automatic transfer by roller conveyor</h3><p>The roller conveyor on top exchanges boxes and totes with fixed conveyor lines, picking stations and shipping stations without staff. Chassis, drive and sensors are shared with the S300 series.</p></div><div class="feat-card"><h3>2D LiDAR SLAM, no floor markers</h3><p>The robot navigates with 2D LiDAR SLAM: no magnetic tape, reflectors or floor work. Obstacle detection, bumpers and emergency-stop switches come standard.</p></div><div class="feat-card"><h3>Wireless charging, no contacts to wear</h3><p>Inductive charging has no exposed contacts or connectors to wear out and needs no staff. Between tasks the robot returns to the pad and charges in place.</p></div><div class="feat-card"><h3>Several models in one fleet</h3><p>AMR LogisRMS runs up to 100 robots on one map, the S300C, S300L and S300R together, with 3D digital-twin simulation and WMS/MES integration.</p></div></div></div></section>
+<section class="band"><div class="wrap"><div class="eyebrow">Video</div><h2 class="sec-title">The S300C at work</h2><div class="site"><figure><div class="ph"><img src="img/p/s300c-1.webp" alt="S300C conveyor loading and unloading demo" data-yt="rNv2grtrNW0" loading="lazy"></div><figcaption>S300C conveyor loading and unloading demo · plays muted automatically</figcaption></figure></div></div></section>
+<section class="band alt"><div class="wrap"><div class="eyebrow">Specifications</div><h2 class="sec-title">S300C key specifications</h2><div class="table-scroll"><table class="spec"><tbody><tr><th scope="row">Payload</th><td>300 kg</td></tr><tr><th scope="row">Top speed</th><td>1.5 m/s</td></tr><tr><th scope="row">Navigation</th><td>2D LiDAR SLAM</td></tr><tr><th scope="row">Top module</th><td>Roller conveyor</td></tr><tr><th scope="row">Battery</th><td>48 V, 40 Ah</td></tr><tr><th scope="row">Charging</th><td>Wireless (inductive), automatic</td></tr><tr><th scope="row">Run time</th><td>Up to 5 h per charge</td></tr><tr><th scope="row">Safety</th><td>Obstacle detection · bumpers · emergency stop</td></tr><tr><th scope="row">Fleet software</th><td>AMR LogisRMS · PharmOMS</td></tr></tbody></table></div><p class="apps"><b>Applications</b>Pharmaceutical wholesale · F&amp;B · cosmetics · airport duty-free</p><div class="spec-links"><a href="index.html#specs">Compare all models</a><a href="index.html#cases">Watch case videos</a></div><p class="note">Conveyor width and speed, payload and site configuration on request. Specifications may change without notice for improvement.</p></div></section>
+<section class="band"><div class="wrap"><div class="eyebrow">See also</div><h2 class="sec-title">Other S300 platform series models</h2><div class="others"><a class="other" href="s300r.html"><div class="t"><img src="img/p/s300r-1.webp" alt="" loading="lazy"></div><div><b>S300R</b><span>Perforated flat top · any module</span></div></a><a class="other" href="s300l.html"><div class="t"><img src="img/p/s300l-1.webp" alt="" loading="lazy"></div><div><b>S300L</b><span>100 mm lift · 200 kg</span></div></a><a class="other" href="s300rca.html"><div class="t"><img src="img/p/s300rca-1.webp" alt="" loading="lazy"></div><div><b>S300RCA</b><span>4 cobot options + AI vision</span></div></a><a class="other" href="s300r-ammr.html"><div class="t"><img src="img/p/ammr-1.webp" alt="" loading="lazy"></div><div><b>S300R-AMMR</b><span>6-axis cobot + 3D vision</span></div></a><a class="other" href="s300r-humanoid.html"><div class="t"><img src="img/p/hum-1.webp" alt="" loading="lazy"></div><div><b>S300R-Humanoid</b><span>7-axis dual arms · 1,200 mm lift</span></div></a></div></div></section>
+<section class="contact"><div class="wrap"><div><h2>We start with a site survey and a simulation</h2><p>We review your layout and throughput, then propose the model mix and fleet size.</p></div><a class="btn" href="index.html#contact">Contact us</a></div></section>
+</main>
+<footer><div class="wrap"><span>© AMR Labs Inc.</span><span>AMR Logis · AMR LogisRMS</span></div></footer>
+<script>
+(function () {
+  /* the big picture shows whichever thumbnail is selected, including a picture replaced in the editor */
+  var main = document.getElementById('main-img');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.thumbs > button'));
+  function show(b) {
+    var im = b.querySelector('img');
+    main.setAttribute('src', im.getAttribute('src')); main.alt = b.getAttribute('data-alt');
+    btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function (e) { if (e.target.closest('.fr-ui')) return; show(b); });
+    var im = b.querySelector('img');
+    new MutationObserver(function () { if (b.getAttribute('aria-pressed') === 'true') show(b); }).observe(im, { attributes: true, attributeFilter: ['src'] });
+    im.addEventListener('load', function () { if (b.getAttribute('aria-pressed') === 'true') show(b); });
+  });
+  if (btns[0]) { btns[0].querySelector('img').loading = 'eager'; show(btns[0]); }
+})();
+</script>
+<script>window.SITE_CFG = { state: "s300c.json", videos: null, self: "s300c.html" };</script>
+<script type="application/json" id="site-state">{}</script>
+<script id="site-js">
+/* Page behaviour + in-page editor.
+ * Edits (text, text size, pictures, picture size) live in a state object:
+ *   { texts: {key: "text"}, tsize: {key: px}, images: {key: {src, h, w, fit}} }
+ * Keys are the element's order on the page (t0, t1… / i0, i1…).
+ * On claude.ai the state is saved to site.json beside the page (new pictures
+ * as files in img/), through the artifact capability. As a standalone site the
+ * state is embedded above; open the page with #edit to edit, then save a new
+ * index.html. */
+(function () {
+  var root = document.documentElement;
+  var pristine = '<!doctype html>\n' + root.outerHTML;   /* standalone export source, before any change */
+  var IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
+  var PAGE_EN = (document.querySelector('a.lang') || {}).hreflang === 'ko';   /* the English page links to Korean */
+  /* Per-page files. The home page keeps its edits in site.json and its videos in
+   * videos.json; a product page sets window.SITE_CFG = { state: 's100l.json', videos: null, self: 's100l.html' }. */
+  var CFG = window.SITE_CFG || {};
+  var STATE_FILE = CFG.state || 'site.json';
+  var VIDEOS_FILE = 'videos' in CFG ? CFG.videos : 'videos.json';
+  var SELF = CFG.self || 'index.html';
+  root.classList.add('st-wait');
+  var waitTimer = setTimeout(function () { root.classList.remove('st-wait'); }, 1500);
+
+  /* ---- menu + spec tabs ---- */
+  var top = document.getElementById('top'), menuBtn = document.getElementById('menu-btn');
+  if (menuBtn) menuBtn.addEventListener('click', function () {
+    var open = top.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  document.querySelectorAll('#nav a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (editing) { e.preventDefault(); return; }
+      if (top) top.classList.remove('open'); if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+  document.querySelectorAll('.models a, .crumb a, .other, .spec-links a, .contact a.btn, .top .cta, .hero-groups a, .brand, .lang, .card .more').forEach(function (a) { a.addEventListener('click', function (e) { if (editing) e.preventDefault(); }); });
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(t) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      selectTab(n); n.focus();
+    });
+  });
+
+  /* ---- editable text and pictures, keyed by order ---- */
+  var scope = Array.prototype.slice.call(document.querySelectorAll('body > header, body > main, body > footer'));
+  scope.forEach(function (sc) {
+    sc.querySelectorAll('h3').forEach(function (h) {           /* icon + text headings: wrap the text */
+      if (!h.querySelector('svg')) return;
+      Array.prototype.slice.call(h.childNodes).forEach(function (n) {
+        if (n.nodeType === 3 && n.textContent.trim()) { var sp = document.createElement('span'); sp.textContent = n.textContent; h.replaceChild(sp, n); }
+      });
+    });
+  });
+  var SKIP = /^(SCRIPT|STYLE|BUTTON|IMG|SVG|PATH|TABLE|THEAD|TBODY|TR|DL|OL|UL|NAV|INPUT|LABEL)$/i;
+  var texts = [], defaults = {};
+  scope.forEach(function (sc) {
+    sc.querySelectorAll('*').forEach(function (el) {
+      if (SKIP.test(el.tagName) || el.closest('svg, button, [data-noedit]')) return;
+      for (var c = el.firstElementChild; c; c = c.nextElementSibling) if (c.tagName !== 'BR') return;
+      if (!el.textContent.trim()) return;
+      var k = 't' + texts.length;
+      el.setAttribute('data-ek', k);
+      defaults[k] = readText(el);
+      texts.push(el);
+    });
+  });
+  var imgs = [], frames = {}, origSrc = {}, defaultYt = {}, slotOf = {}, slotKey = {};
+  /* videos.json: the one place that says which YouTube video plays where */
+  var videos = {}, videosDirty = false, savedVideos = {};
+  scope.forEach(function (sc) {
+    sc.querySelectorAll('img').forEach(function (img) {
+      var fr = img.closest('figure, .img, .ph, .photo, .pic');
+      if (!fr) return;                                         /* the logo stays fixed */
+      var k = 'i' + imgs.length;
+      img.setAttribute('data-ik', k); fr.classList.add('fr'); fr.setAttribute('data-fk', k);
+      frames[k] = fr; origSrc[k] = img.getAttribute('src');
+      slotOf[k] = img.getAttribute('data-slot') || k; slotKey[slotOf[k]] = k;
+      if (/^[\w-]{11}$/.test(img.getAttribute('data-yt') || '')) defaultYt[k] = img.getAttribute('data-yt');
+      imgs.push(img);
+    });
+  });
+  function textEl(k) { return document.querySelector('[data-ek="' + k + '"]'); }
+  function imgEl(k) { return document.querySelector('img[data-ik="' + k + '"]'); }
+
+  function readText(el) { return (el.innerText || el.textContent).replace(/ /g, ' ').replace(/\n+$/, ''); }
+  function setText(el, str) {
+    el.textContent = '';
+    String(str).split('\n').forEach(function (line, i) {
+      if (i) el.appendChild(document.createElement('br'));
+      el.appendChild(document.createTextNode(line));
+    });
+  }
+
+  var state = { texts: {}, tsize: {}, tcolor: {}, images: {} };
+  var localUrl = {};          /* img/u-… path -> object URL, for pictures not yet reloaded */
+  var pending = {};           /* img/u-… path -> Blob, waiting for the next save */
+  function normalize(j) {
+    var s = { texts: {}, tsize: {}, tcolor: {}, images: {} };
+    if (j && typeof j === 'object') {
+      ['texts', 'tsize', 'tcolor', 'images'].forEach(function (n) { if (j[n] && typeof j[n] === 'object') s[n] = j[n]; });
+    }
+    return s;
+  }
+  function safeSrc(v) { return typeof v === 'string' && (/^img\/[\w.-]+$/.test(v) || /^data:image\/(png|jpe?g|webp|gif);base64,/.test(v)) ? v : null; }
+
+  /* Text colours: theme colours are stored by name so they follow light/dark;
+   * any other colour is stored as #rrggbb. */
+  var THEME_COLORS = { navy: 'var(--navy)', signal: 'var(--signal)', ink: 'var(--ink)', muted: 'var(--muted)', pending: 'var(--pending)' };
+  function colorValue(c) {
+    if (typeof c !== 'string') return '';
+    if (THEME_COLORS[c]) return THEME_COLORS[c];
+    return /^#[0-9a-f]{6}$/i.test(c) ? c : '';
+  }
+  function applyText(k) {
+    var el = textEl(k); if (!el) return;
+    var t = state.texts[k];
+    setText(el, typeof t === 'string' ? t : defaults[k]);
+    var fs = +state.tsize[k];
+    el.style.fontSize = fs > 0 ? fs + 'px' : '';
+    el.style.color = colorValue(state.tcolor[k]);
+  }
+  /* A picture that sits in one column of a two-column layout (site photos,
+   * platform and workflow photos) changes that column's width; the other
+   * column takes the rest. On narrow screens the layout is one column. */
+  var COLGRID = '.sites, .platform, .flow';
+  function colInfo(k) {
+    var fr = frames[k], item = fr, grid = null;
+    while (item && item.parentElement) {
+      if (item.parentElement.matches && item.parentElement.matches(COLGRID)) { grid = item.parentElement; break; }
+      item = item.parentElement;
+      if (item.tagName === 'SECTION') return null;
+    }
+    if (!grid) return null;
+    var kids = Array.prototype.filter.call(grid.children, function (c) { return !c.classList.contains('fr-ui'); });
+    var col = kids.indexOf(item);
+    if (col < 0 || col > 1) return null;
+    return { grid: grid, item: item, col: col };
+  }
+  function twoCols(ci) { return getComputedStyle(ci.grid).gridTemplateColumns.trim().split(/\s+/).length >= 2; }
+  function applyCol(k, w, eq) {
+    var ci = colInfo(k); if (!ci) return false;
+    if (eq) {
+      ci.grid.style.setProperty('--cols', 'minmax(0, 1fr) minmax(0, 1fr)');
+      ci.grid.__colKey = k;
+    } else if (w > 0) {
+      ci.grid.style.setProperty('--cols', ci.col === 0 ? w + 'px minmax(0, 1fr)' : 'minmax(0, 1fr) ' + w + 'px');
+      ci.grid.__colKey = k;
+    } else if (ci.grid.__colKey === k) { ci.grid.style.removeProperty('--cols'); ci.grid.__colKey = null; }
+    return true;
+  }
+  /* YouTube video in place of a picture. On the published website the video
+   * plays in the frame; inside claude.ai (where other sites cannot be
+   * embedded) the picture stays as a cover with a link that opens YouTube. */
+  function ytId(u) {
+    u = String(u || '').trim();
+    /* YouTube's "Embed" code (<iframe … src="https://www.youtube.com/embed/ID?si=…">):
+     * only the video id is taken from it; the pasted markup is never used. */
+    var src = u.match(/<iframe[^>]*\ssrc\s*=\s*["']([^"']+)["']/i);
+    if (src) u = src[1].replace(/&amp;/g, '&');
+    if (/^\/\//.test(u)) u = 'https:' + u;
+    if (/^[\w-]{11}$/.test(u)) return u;
+    try {
+      var x = new URL(u), h = x.hostname.replace(/^(www|m|music)\./, '');
+      if (h === 'youtu.be') { var p = x.pathname.slice(1, 12); return /^[\w-]{11}$/.test(p) ? p : null; }
+      if (/(^|\.)youtube(-nocookie)?\.com$/.test(h)) {
+        var v = x.searchParams.get('v'); if (v && /^[\w-]{11}$/.test(v)) return v;
+        var m = x.pathname.match(/\/(embed|shorts|live|v)\/([\w-]{11})/); if (m) return m[2];
+      }
+    } catch (e) {}
+    return null;
+  }
+  /* The video always plays embedded in the page. Where the page is not allowed
+   * to embed other sites (the claude.ai preview blocks it), the browser reports
+   * the block and the frame switches to a cover with a YouTube link. */
+  var embedBlocked = false;
+  document.addEventListener('securitypolicyviolation', function (e) {
+    if (embedBlocked || !/youtube/i.test(String(e.blockedURI || ''))) return;
+    embedBlocked = true;
+    Object.keys(frames).forEach(function (k) {
+      var old = frames[k].querySelector(':scope > .yt');
+      if (old) { old.remove(); applyImg(k); }
+    });
+  });
+  /* Which video a frame shows: videos.json first, then (for older saves) the
+   * page state, then the frame's built-in video. "" means no video. */
+  function videoFor(k, s) {
+    var slot = slotOf[k], v;
+    if (slot && Object.prototype.hasOwnProperty.call(videos, slot)) v = videos[slot];
+    else v = s && 'yt' in s ? s.yt : defaultYt[k];
+    return typeof v === 'string' && /^[\w-]{11}$/.test(v) ? v : null;
+  }
+  var SLOT_LABEL = PAGE_EN ? {
+    'platform': 'Platform section photo', 'site-1': 'Sites, left (pharmaceutical wholesale)', 'site-2': 'Sites, right (food warehouse)',
+    'case-1': 'Case videos 1 (top left)', 'case-2': 'Case videos 2 (top right)', 'case-3': 'Case videos 3 (bottom left)', 'case-4': 'Case videos 4 (bottom right)'
+  } : {
+    'platform': '플랫폼 소개 사진 자리', 'site-1': '운영 현장 왼쪽 (의약품 도매 물류센터)', 'site-2': '운영 현장 오른쪽 (식료품 물류센터)',
+    'case-1': '적용 사례 1 (왼쪽 위)', 'case-2': '적용 사례 2 (오른쪽 위)', 'case-3': '적용 사례 3 (왼쪽 아래)', 'case-4': '적용 사례 4 (오른쪽 아래)'
+  };
+  function videosFile() {
+    var o = {};
+    o[PAGE_EN ? '_guide' : '_안내'] = PAGE_EN
+      ? 'Which YouTube video plays where. Change "youtube" to a YouTube address (youtube.com/watch?v=…, youtu.be/…) or paste the Embed code. An empty "youtube" shows the photo instead. Keep the names on the left as they are.'
+      : '홈페이지의 어느 자리에 어떤 유튜브 영상을 넣을지 정하는 파일입니다. "youtube" 값을 유튜브 주소(youtube.com/watch?v=…, youtu.be/…)나 퍼가기 코드로 바꾸면 됩니다. 값을 ""로 비우면 동영상 대신 사진이 나옵니다. 왼쪽의 이름은 바꾸지 마세요.';
+    var names = Object.keys(SLOT_LABEL).concat(Object.keys(videos).filter(function (n) { return !SLOT_LABEL[n]; }));
+    names.forEach(function (n) {
+      if (!slotKey[n]) return;
+      if (!SLOT_LABEL[n] && !Object.prototype.hasOwnProperty.call(videos, n)) return;
+      var id = Object.prototype.hasOwnProperty.call(videos, n) ? videos[n] : videoFor(slotKey[n], state.images[slotKey[n]] || {});
+      var img = imgEl(slotKey[n]);
+      o[n] = { where: SLOT_LABEL[n] || (img && img.alt) || n, youtube: id ? 'https://www.youtube.com/watch?v=' + id : '' };
+    });
+    return JSON.stringify(o, null, 2) + '\n';
+  }
+  function readVideos(j) {
+    var out = {};
+    if (!j || typeof j !== 'object') return out;
+    Object.keys(j).forEach(function (n) {
+      if (n.charAt(0) === '_' || !slotKey[n]) return;
+      var v = j[n] && typeof j[n] === 'object' ? j[n].youtube : j[n];
+      if (typeof v !== 'string') return;
+      if (!v.trim()) { out[n] = ''; return; }
+      var id = ytId(v);
+      if (id) out[n] = id;
+    });
+    return out;
+  }
+  function applyVideo(fr, img, s) {
+    var id = videoFor(img.getAttribute('data-ik'), s);
+    var old = fr.querySelector(':scope > .yt');
+    if (!id) { if (old) old.remove(); img.style.visibility = ''; return; }
+    if (old && old.getAttribute('data-yt') === id) return;
+    if (old) old.remove();
+    if (getComputedStyle(fr).position === 'static') fr.style.position = 'relative';
+    var box = document.createElement('div');
+    box.className = 'yt'; box.setAttribute('data-yt', id);
+    var label = PAGE_EN ? 'Play video' : '동영상 재생';
+    if (embedBlocked) {
+      var a = document.createElement('a');
+      a.className = 'yt-link'; a.href = 'https://www.youtube.com/watch?v=' + id; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', label + ' (YouTube)');
+      a.innerHTML = '<span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="yt-cap">' + (PAGE_EN ? 'Watch on YouTube' : 'YouTube에서 보기') + '</span>';
+      box.appendChild(a);
+    } else {
+      var f = document.createElement('iframe');
+      /* autoplay: browsers only start a video by itself when it is muted; the
+       * viewer can turn the sound on in the player. It loops like a showcase. */
+      f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&rel=0&playsinline=1';
+      f.title = label;
+      f.loading = 'lazy';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.appendChild(f);
+    }
+    img.style.visibility = '';
+    fr.insertBefore(box, fr.querySelector(':scope > .fr-ui'));
+  }
+  function applyImg(k) {
+    var img = imgEl(k), fr = frames[k]; if (!img) return;
+    var s = state.images[k] || {};
+    applyVideo(fr, img, s);
+    var src = safeSrc(s.src);
+    img.src = src ? (localUrl[src] || src) : origSrc[k];
+    img.style.objectFit = s.fit === 'cover' || s.fit === 'contain' ? s.fit : '';
+    var cell = fr.tagName === 'TD';
+    var hEl = cell ? img : fr, wEl = cell ? img : fr;
+    var h = +s.h, w = +s.w;
+    hEl.style.height = h > 0 ? h + 'px' : '';
+    /* a frame showing a video takes the video's 16:9 shape unless a height was set */
+    var isVideo = !!videoFor(k, s);
+    if (!cell) fr.style.aspectRatio = h > 0 ? 'auto' : (isVideo ? '16 / 9' : '');
+    if (applyCol(k, w, s.eq === true)) return;
+    wEl.style.width = w > 0 ? w + 'px' : '';
+    wEl.style.maxWidth = w > 0 ? '100%' : '';
+    wEl.style.marginLeft = wEl.style.marginRight = w > 0 ? 'auto' : '';
+  }
+  function applyAll() {
+    texts.forEach(function (el) { applyText(el.getAttribute('data-ek')); });
+    imgs.forEach(function (img) { applyImg(img.getAttribute('data-ik')); });
+  }
+
+  var embedded = {};
+  try { embedded = JSON.parse(document.getElementById('site-state').textContent || '{}'); } catch (e) {}
+  state = normalize(embedded);
+  applyAll();
+
+  var inClaude = !!(window.claude && typeof window.claude.use === 'function');
+  function ready() { clearTimeout(waitTimer); root.classList.remove('st-wait'); }
+  /* A saved index.html carries its edits inside; then a site.json left beside
+   * it on a web server must not override them. */
+  var hasEmbedded = embedded && typeof embedded === 'object' && Object.keys(embedded).length > 0;
+  var siteP = hasEmbedded && !inClaude ? Promise.resolve(null) : fetch(STATE_FILE, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  var videosP = VIDEOS_FILE ? fetch(VIDEOS_FILE, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null);
+  Promise.all([siteP, videosP]).then(function (res) {
+    var j = res[0];
+    if (j && typeof j === 'object' && Object.keys(j).length) { state = normalize(j); savedState = JSON.parse(JSON.stringify(state)); }
+    videos = readVideos(res[1]); savedVideos = JSON.parse(JSON.stringify(videos));
+    applyAll();
+    ready();
+  });
+
+  /* ---- editor ---- */
+  var editing = false, dirty = false, saving = false;
+  var art = null, downloads = null, canSave = false;
+  var bar = document.createElement('div');
+  bar.className = 'ed-bar'; bar.hidden = true;
+  bar.setAttribute('data-noncommentable', '');
+  bar.innerHTML = '<span class="ed-status" id="ed-status" role="status"></span>' +
+    '<button type="button" id="ed-export" hidden>웹사이트용 HTML 받기</button>' +
+    '<button type="button" id="ed-cancel" hidden>편집 취소</button>' +
+    '<button type="button" id="ed-save" class="primary" hidden>저장</button>' +
+    '<button type="button" id="ed-toggle" class="primary">페이지 편집</button>' +
+    '<span class="ed-help" id="ed-help" hidden>글자를 눌러 바로 고치고, 사진의 파란 손잡이를 끌어 크기를 바꿉니다.</span>';
+  document.body.appendChild(bar);
+  var $ = function (id) { return document.getElementById(id); };
+  function status(msg, err) { var s = $('ed-status'); s.textContent = msg || ''; s.classList.toggle('err', !!err); }
+  function markDirty() { dirty = true; $('ed-save').disabled = false; status('저장하지 않은 변경이 있습니다.'); }
+
+  var tools = document.createElement('div');
+  tools.className = 'ed-tools'; tools.hidden = true;
+  var SWATCHES = [['navy', '남색'], ['signal', '파랑'], ['ink', '진한 글자'], ['muted', '회색'], ['pending', '주황'], ['#d93025', '빨강'], ['#1e8e3e', '초록'], ['#ffffff', '흰색']];
+  tools.innerHTML = '<div class="row"><button type="button" data-a="dn" aria-label="글자 작게">가−</button><span class="sz" id="ed-sz"></span><button type="button" data-a="up" aria-label="글자 크게">가+</button><button type="button" data-a="rs">기본 크기</button><button type="button" data-a="tx">원래 문구</button></div>' +
+    '<div class="row colors" role="group" aria-label="글자 색">' + SWATCHES.map(function (s) {
+      return '<button type="button" class="sw" data-c="' + s[0] + '" title="' + s[1] + '" aria-label="' + s[1] + '" style="background:' + colorValue(s[0]) + '"></button>';
+    }).join('') + '<label class="pick" title="다른 색 고르기">색 고르기<input type="color" id="ed-color" value="#0f2a52"></label><button type="button" data-a="cr">기본 색</button></div>';
+  document.body.appendChild(tools);
+  var focusEl = null;
+  tools.addEventListener('mousedown', function (e) { if (!e.target.closest('label.pick')) e.preventDefault(); });
+  function setColor(c) {
+    if (!focusEl) return;
+    var k = focusEl.getAttribute('data-ek');
+    commitText(focusEl);
+    if (c) state.tcolor[k] = c; else delete state.tcolor[k];
+    applyText(k); markDirty(); placeTools();
+  }
+  $('ed-color').addEventListener('input', function (e) { setColor(e.target.value.toLowerCase()); });
+  $('ed-color').addEventListener('change', function () { if (focusEl) focusEl.focus(); });
+  tools.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !focusEl) return;
+    if (b.hasAttribute('data-c')) { setColor(b.getAttribute('data-c')); return; }
+    if (b.getAttribute('data-a') === 'cr') { setColor(null); return; }
+    var k = focusEl.getAttribute('data-ek'), a = b.getAttribute('data-a');
+    commitText(focusEl);
+    var cur = parseFloat(getComputedStyle(focusEl).fontSize);
+    if (a === 'up') state.tsize[k] = Math.min(96, Math.round(cur + 1));
+    else if (a === 'dn') state.tsize[k] = Math.max(9, Math.round(cur - 1));
+    else if (a === 'rs') delete state.tsize[k];
+    else if (a === 'tx') { delete state.texts[k]; }
+    applyText(k); markDirty(); placeTools();
+  });
+  function placeTools() {
+    if (!focusEl) { tools.hidden = true; return; }
+    tools.hidden = false;
+    var r = focusEl.getBoundingClientRect(), tr = tools.getBoundingClientRect();
+    var y = r.top - tr.height - 8; if (y < 72) y = r.bottom + 8;
+    var x = Math.min(Math.max(8, r.left), window.innerWidth - tr.width - 8);
+    tools.style.left = x + 'px'; tools.style.top = y + 'px';
+    $('ed-sz').textContent = Math.round(parseFloat(getComputedStyle(focusEl).fontSize)) + 'px';
+    var cur = state.tcolor[focusEl.getAttribute('data-ek')];
+    tools.querySelectorAll('.sw').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-c') === cur ? 'true' : 'false'); });
+  }
+  window.addEventListener('scroll', function () { if (focusEl) placeTools(); }, { passive: true });
+  window.addEventListener('resize', function () { if (focusEl) placeTools(); });
+
+  function onTextFocus(e) { focusEl = e.currentTarget; placeTools(); }
+  function commitText(el) {
+    var k = el.getAttribute('data-ek'), v = readText(el);
+    if (v !== (typeof state.texts[k] === 'string' ? state.texts[k] : defaults[k])) {
+      if (v === defaults[k]) delete state.texts[k]; else state.texts[k] = v;
+      markDirty();
+    }
+  }
+  function onTextBlur(e) {
+    commitText(e.currentTarget);
+    setTimeout(function () { var a = document.activeElement; if (a !== focusEl && !(a && tools.contains(a))) { focusEl = null; placeTools(); } }, 0);
+  }
+  function onPaste(e) {
+    e.preventDefault();
+    var t = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, t);
+  }
+  function onKey(e) { if (e.key === 'Escape') e.currentTarget.blur(); }
+
+  var plainOK = (function () { var d = document.createElement('div'); d.contentEditable = 'plaintext-only'; return d.contentEditable === 'plaintext-only'; })();
+  function setTextEditing(on) {
+    texts.forEach(function (el) {
+      if (on) {
+        el.contentEditable = plainOK ? 'plaintext-only' : 'true';
+        el.spellcheck = false;
+        el.addEventListener('focus', onTextFocus); el.addEventListener('blur', onTextBlur);
+        el.addEventListener('paste', onPaste); el.addEventListener('keydown', onKey);
+      } else {
+        el.removeAttribute('contenteditable');
+        el.removeEventListener('focus', onTextFocus); el.removeEventListener('blur', onTextBlur);
+        el.removeEventListener('paste', onPaste); el.removeEventListener('keydown', onKey);
+      }
+    });
+    if (!on) { focusEl = null; placeTools(); }
+  }
+
+  /* pictures */
+  function frameSize(k) { var fr = frames[k], el = fr.tagName === 'TD' ? imgEl(k) : fr; var r = el.getBoundingClientRect(); return { w: r.width, h: r.height }; }
+  function showSize(k) { var ui = frames[k].querySelector('.fr-ui .fr-size'); if (ui) { var s = frameSize(k); ui.textContent = Math.round(s.w) + ' × ' + Math.round(s.h); } }
+  function pickFile(k, file) {
+    if (!file || !/^image\//.test(file.type)) { status('그림 파일(JPG, PNG, WEBP)을 골라 주세요.', true); return; }
+    var url = URL.createObjectURL(file);
+    openCrop(k, url, function () { URL.revokeObjectURL(url); });
+  }
+  function storeBlob(k, blob, ext, fit) {
+    var path = 'img/u-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.' + ext;
+    pending[path] = blob; localUrl[path] = URL.createObjectURL(blob);
+    var s = Object.assign({}, state.images[k], { src: path });
+    if (fit) s.fit = fit;
+    state.images[k] = s;
+    applyImg(k); showSize(k); markDirty();
+  }
+
+  /* video dialog: paste a YouTube link */
+  function openVideo(k) {
+    var cur = videoFor(k, state.images[k] || {});
+    var dlg = document.createElement('div');
+    dlg.className = 'cr-back'; dlg.setAttribute('data-noncommentable', '');
+    dlg.innerHTML = '<form class="cr-box yt-form" role="dialog" aria-modal="true" aria-labelledby="yt-title">' +
+      '<div class="cr-head"><b id="yt-title">유튜브 동영상 연결</b></div>' +
+      '<label for="yt-url" class="yt-lab">유튜브 영상 주소 또는 퍼가기(임베드) 코드</label>' +
+      '<textarea id="yt-url" rows="3" autocomplete="off" spellcheck="false" placeholder="https://youtu.be/… 또는 유튜브 [공유 → 퍼가기]에서 복사한 &lt;iframe …&gt; 코드"></textarea>' +
+      '<p class="cr-help" id="yt-msg">사진 자리에 동영상이 들어갑니다. 공개 홈페이지에서는 그 자리에서 재생되고, claude.ai 미리보기에서는 사진 위에 \'YouTube에서 보기\' 버튼으로 보입니다. 사진은 동영상을 해제하면 다시 나옵니다.</p>' +
+      '<div class="cr-foot"><div class="cr-acts">' + (cur ? '<button type="button" id="yt-off">동영상 해제</button>' : '') + '</div>' +
+      '<div class="cr-acts"><button type="button" id="yt-cancel">취소</button><button type="submit" class="primary">연결</button></div></div></form>';
+    document.body.appendChild(dlg);
+    var input = dlg.querySelector('#yt-url'), msg = dlg.querySelector('#yt-msg');
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); dlg.querySelector('form').requestSubmit(); } });
+    if (cur) input.value = 'https://www.youtube.com/watch?v=' + cur;
+    function close() { document.removeEventListener('keydown', onKey); dlg.remove(); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    function set(id) {
+      var s = Object.assign({}, state.images[k]);
+      if (VIDEOS_FILE) {
+        delete s.yt;                                 /* the video lives in videos.json */
+        videos[slotOf[k]] = id || '';
+        videosDirty = true;
+      } else if (id) { if (id === defaultYt[k]) delete s.yt; else s.yt = id; } else if (defaultYt[k]) s.yt = ''; else delete s.yt;
+      if (Object.keys(s).length) state.images[k] = s; else delete state.images[k];
+      applyImg(k); markDirty(); close();
+    }
+    dlg.querySelector('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var id = ytId(input.value);
+      if (!id) { msg.textContent = '유튜브 영상을 알아볼 수 없습니다. 영상 주소, 공유 버튼으로 복사한 주소(youtu.be/…), 또는 [공유 → 퍼가기]의 <iframe> 코드를 그대로 붙여 넣어 주세요.'; msg.classList.add('err'); input.focus(); return; }
+      set(id);
+    });
+    dlg.querySelector('#yt-cancel').addEventListener('click', close);
+    var off = dlg.querySelector('#yt-off'); if (off) off.addEventListener('click', function () { set(null); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    input.focus(); input.select();
+  }
+
+  /* crop dialog: pick the part of the picture to use */
+  function openCrop(k, url, cleanup) {
+    var im = new Image();
+    im.onerror = function () { cleanup && cleanup(); status('그림을 읽지 못했습니다. 다른 파일로 해 보세요.', true); };
+    im.onload = function () {
+      var fs = frameSize(k), frameRatio = fs.w / Math.max(1, fs.h);
+      var dlg = document.createElement('div');
+      dlg.className = 'cr-back'; dlg.setAttribute('data-noncommentable', '');
+      dlg.innerHTML = '<div class="cr-box" role="dialog" aria-modal="true" aria-labelledby="cr-title">' +
+        '<div class="cr-head"><b id="cr-title">사진 자르기</b><span class="cr-info" id="cr-info"></span></div>' +
+        '<div class="cr-stage" id="cr-stage"><img alt="" id="cr-img"><div class="cr-sel" id="cr-sel"><i data-c="nw"></i><i data-c="ne"></i><i data-c="sw"></i><i data-c="se"></i></div></div>' +
+        '<div class="cr-foot"><div class="cr-ratios" role="group" aria-label="자르기 비율">' +
+        '<button type="button" data-r="frame">틀 비율</button><button type="button" data-r="free">자유</button><button type="button" data-r="1">1:1</button><button type="button" data-r="1.3333">4:3</button><button type="button" data-r="all">원본 전체</button></div>' +
+        '<div class="cr-acts"><button type="button" id="cr-cancel">취소</button><button type="button" class="primary" id="cr-ok">적용</button></div></div>' +
+        '<p class="cr-help">사진 위의 영역을 끌어 옮기고, 네 모서리를 끌어 크기를 바꿉니다. 선택한 영역 전체가 틀 안에 보이도록 들어갑니다.</p></div>';
+      document.body.appendChild(dlg);
+      var stage = dlg.querySelector('#cr-stage'), pic = dlg.querySelector('#cr-img'), sel = dlg.querySelector('#cr-sel');
+      pic.src = url;
+      var nw = im.naturalWidth, nh = im.naturalHeight;
+      var dw, dh, box = { x: 0, y: 0, w: 0, h: 0 }, ratio = frameRatio, mode = 'frame';
+      function layout() {
+        var maxW = Math.min(window.innerWidth - 64, 960), maxH = Math.max(160, window.innerHeight - 260);
+        var sc = Math.min(maxW / nw, maxH / nh, 1.5);
+        var ow = dw || 1;
+        dw = Math.round(nw * sc); dh = Math.round(nh * sc);
+        stage.style.width = dw + 'px'; stage.style.height = dh + 'px';
+        if (ow !== 1 && box.w) { var f = dw / ow; box.x *= f; box.y *= f; box.w *= f; box.h *= f; }
+      }
+      function draw() {
+        sel.style.left = box.x + 'px'; sel.style.top = box.y + 'px'; sel.style.width = box.w + 'px'; sel.style.height = box.h + 'px';
+        dlg.querySelector('#cr-info').textContent = Math.round(box.w * nw / dw) + ' × ' + Math.round(box.h * nh / dh) + ' px';
+        dlg.querySelectorAll('[data-r]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-r') === mode ? 'true' : 'false'); });
+      }
+      function setMode(m) {
+        mode = m;
+        ratio = m === 'frame' ? frameRatio : m === 'free' || m === 'all' ? 0 : parseFloat(m);
+        if (m === 'all') box = { x: 0, y: 0, w: dw, h: dh };
+        else if (ratio) {
+          var w = dw, h = w / ratio; if (h > dh) { h = dh; w = h * ratio; }
+          w *= 0.9; h *= 0.9;
+          box = { x: (dw - w) / 2, y: (dh - h) / 2, w: w, h: h };
+        } else if (!box.w) box = { x: dw * .05, y: dh * .05, w: dw * .9, h: dh * .9 };
+        draw();
+      }
+      layout(); setMode('frame');
+      function onResize() { layout(); draw(); }
+      window.addEventListener('resize', onResize);
+
+      sel.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        try { sel.setPointerCapture(e.pointerId); } catch (x) {}
+        if (mode === 'all') mode = 'free';
+        var c = e.target.getAttribute('data-c'), x0 = e.clientX, y0 = e.clientY, b0 = Object.assign({}, box);
+        function move(ev) {
+          var dx = ev.clientX - x0, dy = ev.clientY - y0;
+          if (!c) {
+            box.x = Math.min(Math.max(0, b0.x + dx), dw - b0.w);
+            box.y = Math.min(Math.max(0, b0.y + dy), dh - b0.h);
+          } else {
+            var ax = c.indexOf('w') >= 0 ? b0.x + b0.w : b0.x;      /* fixed corner */
+            var ay = c.indexOf('n') >= 0 ? b0.y + b0.h : b0.y;
+            var px = Math.min(Math.max(0, (c.indexOf('w') >= 0 ? b0.x : b0.x + b0.w) + dx), dw);
+            var py = Math.min(Math.max(0, (c.indexOf('n') >= 0 ? b0.y : b0.y + b0.h) + dy), dh);
+            var w = Math.max(20, Math.abs(px - ax)), h = Math.max(20, Math.abs(py - ay));
+            if (ratio) {
+              if (w / h > ratio) w = h * ratio; else h = w / ratio;
+              var limW = c.indexOf('w') >= 0 ? ax : dw - ax, limH = c.indexOf('n') >= 0 ? ay : dh - ay;
+              if (w > limW) { w = limW; h = w / ratio; }
+              if (h > limH) { h = limH; w = h * ratio; }
+            }
+            box.w = w; box.h = h;
+            box.x = c.indexOf('w') >= 0 ? ax - w : ax;
+            box.y = c.indexOf('n') >= 0 ? ay - h : ay;
+          }
+          draw();
+        }
+        function up() { sel.removeEventListener('pointermove', move); sel.removeEventListener('pointerup', up); sel.removeEventListener('pointercancel', up); }
+        sel.addEventListener('pointermove', move); sel.addEventListener('pointerup', up); sel.addEventListener('pointercancel', up);
+      });
+      dlg.querySelector('.cr-ratios').addEventListener('click', function (e) { var b = e.target.closest('[data-r]'); if (b) setMode(b.getAttribute('data-r')); });
+      function close() { window.removeEventListener('resize', onResize); document.removeEventListener('keydown', onKey); dlg.remove(); cleanup && cleanup(); }
+      function onKey(e) { if (e.key === 'Escape') close(); }
+      document.addEventListener('keydown', onKey);
+      dlg.querySelector('#cr-cancel').addEventListener('click', close);
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+      dlg.querySelector('#cr-ok').addEventListener('click', function () {
+        var sx = box.x * nw / dw, sy = box.y * nh / dh, sw = box.w * nw / dw, sh = box.h * nh / dh;
+        var sc = Math.min(1, 1800 / Math.max(sw, sh));
+        var cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(sw * sc)); cv.height = Math.max(1, Math.round(sh * sc));
+        try { cv.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height); } catch (x) { status('이 사진은 자를 수 없습니다. 사진 파일을 직접 골라 주세요.', true); close(); return; }
+        var fit = 'contain';
+        var finish = function (blob, ext) {
+          if (!blob) { status('사진을 만들지 못했습니다. 다시 해 보세요.', true); return; }
+          storeBlob(k, blob, ext, fit); close();
+        };
+        try {
+          cv.toBlob(function (b) {
+            if (b && b.type === 'image/webp') finish(b, 'webp');
+            else cv.toBlob(function (b2) { finish(b2, 'jpg'); }, 'image/jpeg', 0.88);
+          }, 'image/webp', 0.88);
+        } catch (x) { status('이 사진은 자를 수 없습니다. 사진 파일을 직접 골라 주세요.', true); close(); }
+      });
+      dlg.querySelector('#cr-ok').focus();
+    };
+    im.src = url;
+  }
+  function dragHandle(k, handle, axis) {
+    handle.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      e.preventDefault(); e.stopPropagation();
+      try { handle.setPointerCapture(e.pointerId); } catch (x) {}
+      var s0 = frameSize(k), x0 = e.clientX, y0 = e.clientY;
+      var ci = axis === 'w' ? colInfo(k) : null;
+      if (ci) s0.w = ci.item.getBoundingClientRect().width;
+      var centred = axis === 'w' && !ci;
+      function move(ev) {
+        var s = state.images[k] = Object.assign({}, state.images[k]);
+        if (axis === 'h') s.h = Math.max(40, Math.round(s0.h + ev.clientY - y0));
+        else {
+          delete s.eq;
+          if (ci) {
+            var g = getComputedStyle(ci.grid), inner = ci.grid.clientWidth - parseFloat(g.paddingLeft) - parseFloat(g.paddingRight) - (parseFloat(g.columnGap) || 0);
+            s.w = Math.max(160, Math.min(inner - 160, Math.round(s0.w + (ci.col === 1 ? -1 : 1) * (ev.clientX - x0))));
+          } else {
+            var maxW = (frames[k].tagName === 'TD' ? frames[k] : frames[k].parentElement).clientWidth;
+            s.w = Math.max(60, Math.min(maxW, Math.round(s0.w + (centred ? 2 : 1) * (ev.clientX - x0))));
+          }
+        }
+        applyImg(k); showSize(k);
+      }
+      function up() {
+        handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', up); handle.removeEventListener('pointercancel', up);
+        markDirty();
+      }
+      handle.addEventListener('pointermove', move); handle.addEventListener('pointerup', up); handle.addEventListener('pointercancel', up);
+    });
+  }
+  function setImgEditing(on) {
+    Object.keys(frames).forEach(function (k) {
+      var fr = frames[k], ui = fr.querySelector(':scope > .fr-ui');
+      if (!on) { if (ui) ui.remove(); return; }
+      if (ui) return;
+      ui = document.createElement('div'); ui.className = 'fr-ui'; ui.setAttribute('data-noncommentable', '');
+      var id = 'ed-file-' + k;
+      ui.innerHTML = '<div class="fr-tools"><label for="' + id + '">사진 바꾸기</label><input type="file" accept="image/*" id="' + id + '">' +
+        '<button type="button" data-a="yt">동영상</button><button type="button" data-a="crop">자르기</button><button type="button" data-a="eq" hidden>두 사진 같은 폭</button><button type="button" data-a="fit">맞춤 전환</button><button type="button" data-a="size">원래 크기</button><button type="button" data-a="img">원래 사진</button></div>' +
+        '<div class="fr-h" title="드래그: 높이 조절"></div><div class="fr-w" title="드래그: 폭 조절"></div><span class="fr-size"></span>';
+      fr.appendChild(ui);
+      ui.querySelector('input').addEventListener('change', function (e) { pickFile(k, e.target.files[0]); e.target.value = ''; });
+      ui.querySelector('.fr-tools').addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        e.preventDefault(); e.stopPropagation();
+        if (b.getAttribute('data-a') === 'crop') { openCrop(k, imgEl(k).currentSrc || imgEl(k).src); return; }
+        if (b.getAttribute('data-a') === 'yt') { openVideo(k); return; }
+        var s = state.images[k] = Object.assign({}, state.images[k]), a = b.getAttribute('data-a');
+        if (a === 'fit') { var cur = s.fit || getComputedStyle(imgEl(k)).objectFit; s.fit = cur === 'cover' ? 'contain' : 'cover'; }
+        else if (a === 'size') { delete s.h; delete s.w; delete s.eq; }
+        else if (a === 'eq') {
+          var ci2 = colInfo(k);
+          if (ci2) Object.keys(frames).forEach(function (o) {      /* one setting per layout: clear the neighbour's */
+            if (o === k) return;
+            var c3 = colInfo(o);
+            if (c3 && c3.grid === ci2.grid && state.images[o]) { delete state.images[o].w; delete state.images[o].eq; if (!Object.keys(state.images[o]).length) delete state.images[o]; }
+          });
+          delete s.w; s.eq = true;
+        }
+        else if (a === 'img') { delete s.src; }
+        if (!Object.keys(s).length) delete state.images[k];
+        applyImg(k); Object.keys(frames).forEach(showSize); markDirty();
+      });
+      dragHandle(k, ui.querySelector('.fr-h'), 'h');
+      dragHandle(k, ui.querySelector('.fr-w'), 'w');
+      var ci = colInfo(k), wh = ui.querySelector('.fr-w');
+      if (ci) {
+        wh.classList.toggle('left', ci.col === 1); wh.hidden = !twoCols(ci);
+        var eqb = ui.querySelector('[data-a="eq"]');
+        eqb.hidden = !twoCols(ci) || !ci.grid.querySelectorAll('img[data-ik]').length || ci.grid.querySelectorAll('img[data-ik]').length < 2;
+      }
+      showSize(k);
+    });
+  }
+
+  function setEditing(on) {
+    editing = on;
+    root.classList.toggle('editing', on);
+    setTextEditing(on); setImgEditing(on);
+    $('ed-toggle').hidden = on;
+    $('ed-save').hidden = !on; $('ed-cancel').hidden = !on; $('ed-help').hidden = !on;
+    $('ed-export').hidden = !on || !inClaude || !downloads;
+    $('ed-save').textContent = inClaude ? '저장' : SELF + '로 저장';
+    $('ed-save').disabled = inClaude && !dirty;
+    if (!on) status('');
+  }
+  $('ed-toggle').addEventListener('click', function () { setEditing(true); status(inClaude ? '편집 중입니다.' : '편집 중입니다. 다 고친 뒤 ' + SELF + '로 저장해 웹서버에 올리세요.'); });
+  $('ed-cancel').addEventListener('click', function () {
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    state = normalize(savedState); videos = JSON.parse(JSON.stringify(savedVideos)); videosDirty = false;
+    pending = {}; dirty = false; applyAll(); setEditing(false);
+  });
+  window.addEventListener('beforeunload', function (e) { if (dirty && !saving) { e.preventDefault(); e.returnValue = ''; } });
+
+  var savedState = JSON.parse(JSON.stringify(state));
+  function stateJSON(s) { return JSON.stringify(s); }
+
+  /* standalone page: the original source with the state embedded */
+  function inlineUploads(s) {
+    var copy = JSON.parse(JSON.stringify(s)), jobs = [];
+    Object.keys(videos).forEach(function (n) {              /* keep videos working even without videos.json */
+      var k = slotKey[n]; if (!k) return;
+      copy.images[k] = Object.assign({}, copy.images[k], { yt: videos[n] });
+    });
+    Object.keys(copy.images).forEach(function (k) {
+      var src = copy.images[k].src;
+      if (!src || !/^img\/u-/.test(src)) return;
+      jobs.push(Promise.resolve(pending[src] || fetch(src).then(function (r) { if (!r.ok) throw 0; return r.blob(); })).then(function (blob) {
+        return new Promise(function (res) { var fr = new FileReader(); fr.onload = function () { copy.images[k].src = fr.result; res(); }; fr.readAsDataURL(blob); });
+      }));
+    });
+    return Promise.all(jobs).then(function () { return copy; });
+  }
+  function sourceText() {
+    if (!inClaude) return Promise.resolve(pristine);
+    return fetch(SELF, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); });
+  }
+  function buildStandalone() {
+    return Promise.all([sourceText(), inlineUploads(state)]).then(function (v) {
+      var src = v[0], json = stateJSON(v[1]).replace(/</g, '\\u003c');
+      src = src.replace(/(<script type="application\/json" id="site-state">)[\s\S]*?(<\/script>)/, function (_, a, b) { return a + json + b; });
+      src = src.replace(/<meta name="claude:viewport-fit-sides"[^>]*>\s*/, '').replace(/<html>/i, '<html lang="en">');
+      src = src.replace(/(<html[^>]*class=")([^"]*)"/i, function (_, a, c) { return a + c.replace(/\b(st-wait|editing)\b/g, '').trim() + '"'; });
+      return src;
+    });
+  }
+  function downloadStandalone() {
+    status('파일을 만드는 중…');
+    buildStandalone().then(function (html) {
+      if (inClaude) {
+        return downloads.save({ filename: SELF, data: new Blob([html], { type: 'text/html' }) }).then(function () {
+          status(SELF + '을 받았습니다. 압축 파일의 같은 이름 파일과 바꿔 올리세요.');
+        }, function (err) { status(err && err.code === 'declined' ? '받기를 취소했습니다.' : '파일을 받을 수 없습니다.', err && err.code !== 'declined'); });
+      }
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = SELF;
+      document.body.appendChild(a); a.click(); a.remove();
+      var vids = videosDirty && !!VIDEOS_FILE;
+      if (vids) setTimeout(function () {
+        var b = document.createElement('a');
+        b.href = URL.createObjectURL(new Blob([videosFile()], { type: 'application/json' })); b.download = 'videos.json';
+        document.body.appendChild(b); b.click(); b.remove();
+      }, 400);
+      dirty = false; videosDirty = false; savedState = JSON.parse(JSON.stringify(state)); savedVideos = JSON.parse(JSON.stringify(videos));
+      status(vids ? SELF + '과 videos.json을 저장했습니다. 웹서버의 두 파일을 바꾸면 반영됩니다.' : SELF + '을 저장했습니다. 웹서버의 같은 이름 파일과 바꾸면 반영됩니다.');
+    }).catch(function () { status('파일을 만들지 못했습니다. 페이지를 새로 고친 뒤 다시 해 보세요.', true); });
+  }
+  $('ed-export').addEventListener('click', downloadStandalone);
+
+  $('ed-save').addEventListener('click', function () {
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    if (!inClaude) { downloadStandalone(); return; }
+    if (saving || !dirty) return;
+    saving = true; $('ed-save').disabled = true; status('저장하는 중…');
+    var files = {}; files[STATE_FILE] = { content: stateJSON(state), contentType: 'application/json' };
+    if (videosDirty && VIDEOS_FILE) files[VIDEOS_FILE] = { content: videosFile(), contentType: 'application/json' };
+    Object.keys(pending).forEach(function (p) {
+      if (JSON.stringify(state.images).indexOf('"' + p + '"') >= 0) files[p] = pending[p];
+    });
+    art.publish(files).then(function () {
+      saving = false; dirty = false; pending = {}; videosDirty = false; savedVideos = JSON.parse(JSON.stringify(videos));
+      savedState = JSON.parse(JSON.stringify(state));
+      status('저장했습니다. 방문자에게도 바로 반영됩니다.');
+    }, function (err) {
+      saving = false;
+      var c = err && err.code;
+      if (c === 'conflict') status('다른 곳에서 먼저 저장되어 최신 내용으로 다시 불러옵니다.', true);
+      else if (c === 'not_writer' || c === 'not_granted') { status('이 페이지를 고칠 권한이 없어 저장할 수 없습니다.', true); }
+      else if (c === 'capability_disabled') status('여기서는 저장할 수 없습니다. claude.ai에서 페이지를 열어 저장해 주세요.', true);
+      else if (c === 'rate_limited') { status('저장이 잦습니다. 잠시 후 다시 저장해 주세요.', true); $('ed-save').disabled = false; }
+      else { status('저장하지 못했습니다. 잠시 후 다시 해 보세요.', true); $('ed-save').disabled = false; }
+    });
+  });
+
+  /* who sees the editor */
+  if (inClaude) {
+    Promise.all([window.claude.use('artifact'), window.claude.use('user'), window.claude.use('downloads')]).then(function (v) {
+      art = v[0]; downloads = v[2];
+      if (!art) return;
+      return (v[1] ? v[1].canEdit() : Promise.resolve(true)).then(function (ok) {
+        canSave = ok !== false;
+        if (canSave) bar.hidden = false;
+      });
+    }).catch(function () {});
+  } else if (location.hash === '#edit') {
+    bar.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
