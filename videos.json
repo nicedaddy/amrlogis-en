@@ -1,0 +1,31 @@
+{
+  "_guide": "Which YouTube video plays where. Change \"youtube\" to a YouTube address (youtube.com/watch?v=…, youtu.be/…) or paste the Embed code. An empty \"youtube\" shows the photo instead. Keep the names on the left as they are.",
+  "platform": {
+    "where": "Platform section photo",
+    "youtube": "https://www.youtube.com/watch?v=367eKXS6nm8"
+  },
+  "site-1": {
+    "where": "Sites, left (pharmaceutical wholesale)",
+    "youtube": "https://www.youtube.com/watch?v=_5ZD6GKbfq4"
+  },
+  "site-2": {
+    "where": "Sites, right (food warehouse)",
+    "youtube": "https://www.youtube.com/watch?v=KAa5bezanOs"
+  },
+  "case-1": {
+    "where": "Case videos 1 (top left)",
+    "youtube": "https://www.youtube.com/watch?v=UiFnP9NQCdk"
+  },
+  "case-2": {
+    "where": "Case videos 2 (top right)",
+    "youtube": "https://www.youtube.com/watch?v=IDh27EZ1L-0"
+  },
+  "case-3": {
+    "where": "Case videos 3 (bottom left)",
+    "youtube": "https://www.youtube.com/watch?v=RJdIoDprLbA"
+  },
+  "case-4": {
+    "where": "Case videos 4 (bottom right)",
+    "youtube": "https://www.youtube.com/watch?v=cVfGBgBUKtE"
+  }
+}

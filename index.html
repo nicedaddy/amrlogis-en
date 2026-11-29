@@ -350,7 +350,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       <div class="idx" aria-hidden="true">01</div>
     </div>
     <div class="platform">
-      <div class="photo"><img src="img/platform.webp" alt="Order-picking AMR running in a pharmaceutical warehouse aisle" width="1200" height="746" loading="lazy"></div>
+      <div class="photo"><img data-slot="platform" src="img/platform.webp" alt="Order-picking AMR running in a pharmaceutical warehouse aisle" width="1200" height="746" loading="lazy"></div>
       <div class="feat-grid">
         <div class="feat"><h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h10M10 6l6 6-6 6"/><path d="M19 5v14"/></svg>Fast deployment</h3><p>Our SLAM maps the site automatically and the robots start right away. No floor work or equipment changes, so the site keeps running during the switch.</p></div>
         <div class="feat"><h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Precise localization</h3><p>2D LiDAR SLAM and node-based navigation dock the robots exactly at stations and chargers, and marker-based correction lines up picking positions.</p></div>
@@ -386,8 +386,8 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       <div class="feat"><h3>Two-way traffic</h3><p>Several robots pass each other in 1,500–1,800 mm aisles and share the picking routes.</p></div>
     </div>
     <div class="sites">
-      <figure><div class="ph"><img src="img/site-s200a.webp" alt="S200A at a pharmaceutical wholesale warehouse" width="726" height="444" loading="lazy"></div><figcaption>Pharmaceutical wholesale warehouse · S200A order picking</figcaption></figure>
-      <figure><div class="ph"><img src="img/site-s250a.webp" alt="S250A at a food warehouse" width="682" height="402" loading="lazy"></div><figcaption>Food (coffee supplies) warehouse · S250A order picking</figcaption></figure>
+      <figure><div class="ph"><img data-slot="site-1" src="img/site-s200a.webp" alt="S200A at a pharmaceutical wholesale warehouse" width="726" height="444" loading="lazy"></div><figcaption>Pharmaceutical wholesale warehouse · S200A order picking</figcaption></figure>
+      <figure><div class="ph"><img data-slot="site-2" src="img/site-s250a.webp" alt="S250A at a food warehouse" width="682" height="402" loading="lazy"></div><figcaption>Food (coffee supplies) warehouse · S250A order picking</figcaption></figure>
     </div>
   </div>
 </section>
@@ -505,10 +505,10 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       <div class="idx" aria-hidden="true">05</div>
     </div>
     <div class="cases">
-      <figure class="case"><div class="ph case-ph"><img src="img/site-s200a.webp" alt="Pharmaceutical distribution center · Order picking" data-yt="qxyVpqGHPWA" width="1200" height="675" loading="lazy"></div><figcaption><b>Pharmaceutical distribution center · Order picking</b><span>Staff and order-picking AMRs pick and check each order together.</span></figcaption></figure>
-      <figure class="case"><div class="ph case-ph"><img src="img/hero.webp" alt="AMR order picking solution" data-yt="CkRobx5KfFU" width="1200" height="675" loading="lazy"></div><figcaption><b>AMR order picking solution</b><span>Several order-picking AMRs share the aisles and run the picking routes.</span></figcaption></figure>
-      <figure class="case"><div class="ph case-ph"><img src="img/op.webp" alt="S100L box picking and transfer" data-yt="cVfGBgBUKtE" width="1200" height="675" loading="lazy"></div><figcaption><b>S100L box picking and transfer</b><span>The robot drives under a station and lifts its top to hand over boxes.</span></figcaption></figure>
-      <figure class="case"><div class="ph case-ph"><img src="img/rh-hero.webp" alt="S300C conveyor loading and unloading (demo)" data-yt="rNv2grtrNW0" width="1200" height="675" loading="lazy"></div><figcaption><b>S300C conveyor loading and unloading (demo)</b><span>A roller-conveyor top loads and unloads boxes in this demonstration.</span></figcaption></figure>
+      <figure class="case"><div class="ph case-ph"><img data-slot="case-1" src="img/site-s200a.webp" alt="Pharmaceutical distribution center · Order picking" data-yt="qxyVpqGHPWA" width="1200" height="675" loading="lazy"></div><figcaption><b>Pharmaceutical distribution center · Order picking</b><span>Staff and order-picking AMRs pick and check each order together.</span></figcaption></figure>
+      <figure class="case"><div class="ph case-ph"><img data-slot="case-2" src="img/hero.webp" alt="AMR order picking solution" data-yt="CkRobx5KfFU" width="1200" height="675" loading="lazy"></div><figcaption><b>AMR order picking solution</b><span>Several order-picking AMRs share the aisles and run the picking routes.</span></figcaption></figure>
+      <figure class="case"><div class="ph case-ph"><img data-slot="case-3" src="img/op.webp" alt="S100L box picking and transfer" data-yt="cVfGBgBUKtE" width="1200" height="675" loading="lazy"></div><figcaption><b>S100L box picking and transfer</b><span>The robot drives under a station and lifts its top to hand over boxes.</span></figcaption></figure>
+      <figure class="case"><div class="ph case-ph"><img data-slot="case-4" src="img/rh-hero.webp" alt="S300C conveyor loading and unloading (demo)" data-yt="rNv2grtrNW0" width="1200" height="675" loading="lazy"></div><figcaption><b>S300C conveyor loading and unloading (demo)</b><span>A roller-conveyor top loads and unloads boxes in this demonstration.</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -605,7 +605,9 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       texts.push(el);
     });
   });
-  var imgs = [], frames = {}, origSrc = {}, defaultYt = {};
+  var imgs = [], frames = {}, origSrc = {}, defaultYt = {}, slotOf = {}, slotKey = {};
+  /* videos.json: the one place that says which YouTube video plays where */
+  var videos = {}, videosDirty = false, savedVideos = {};
   scope.forEach(function (sc) {
     sc.querySelectorAll('img').forEach(function (img) {
       var fr = img.closest('figure, .img, .ph, .photo, .pic');
@@ -613,6 +615,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       var k = 'i' + imgs.length;
       img.setAttribute('data-ik', k); fr.classList.add('fr'); fr.setAttribute('data-fk', k);
       frames[k] = fr; origSrc[k] = img.getAttribute('src');
+      slotOf[k] = img.getAttribute('data-slot') || k; slotKey[slotOf[k]] = k;
       if (/^[\w-]{11}$/.test(img.getAttribute('data-yt') || '')) defaultYt[k] = img.getAttribute('data-yt');
       imgs.push(img);
     });
@@ -719,10 +722,51 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       if (old) { old.remove(); applyImg(k); }
     });
   });
+  /* Which video a frame shows: videos.json first, then (for older saves) the
+   * page state, then the frame's built-in video. "" means no video. */
+  function videoFor(k, s) {
+    var slot = slotOf[k], v;
+    if (slot && Object.prototype.hasOwnProperty.call(videos, slot)) v = videos[slot];
+    else v = s && 'yt' in s ? s.yt : defaultYt[k];
+    return typeof v === 'string' && /^[\w-]{11}$/.test(v) ? v : null;
+  }
+  var SLOT_LABEL = PAGE_EN ? {
+    'platform': 'Platform section photo', 'site-1': 'Sites, left (pharmaceutical wholesale)', 'site-2': 'Sites, right (food warehouse)',
+    'case-1': 'Case videos 1 (top left)', 'case-2': 'Case videos 2 (top right)', 'case-3': 'Case videos 3 (bottom left)', 'case-4': 'Case videos 4 (bottom right)'
+  } : {
+    'platform': '플랫폼 소개 사진 자리', 'site-1': '운영 현장 왼쪽 (의약품 도매 물류센터)', 'site-2': '운영 현장 오른쪽 (식료품 물류센터)',
+    'case-1': '적용 사례 1 (왼쪽 위)', 'case-2': '적용 사례 2 (오른쪽 위)', 'case-3': '적용 사례 3 (왼쪽 아래)', 'case-4': '적용 사례 4 (오른쪽 아래)'
+  };
+  function videosFile() {
+    var o = {};
+    o[PAGE_EN ? '_guide' : '_안내'] = PAGE_EN
+      ? 'Which YouTube video plays where. Change "youtube" to a YouTube address (youtube.com/watch?v=…, youtu.be/…) or paste the Embed code. An empty "youtube" shows the photo instead. Keep the names on the left as they are.'
+      : '홈페이지의 어느 자리에 어떤 유튜브 영상을 넣을지 정하는 파일입니다. "youtube" 값을 유튜브 주소(youtube.com/watch?v=…, youtu.be/…)나 퍼가기 코드로 바꾸면 됩니다. 값을 ""로 비우면 동영상 대신 사진이 나옵니다. 왼쪽의 이름은 바꾸지 마세요.';
+    var names = Object.keys(SLOT_LABEL).concat(Object.keys(videos).filter(function (n) { return !SLOT_LABEL[n]; }));
+    names.forEach(function (n) {
+      if (!slotKey[n]) return;
+      if (!SLOT_LABEL[n] && !Object.prototype.hasOwnProperty.call(videos, n)) return;
+      var id = Object.prototype.hasOwnProperty.call(videos, n) ? videos[n] : videoFor(slotKey[n], state.images[slotKey[n]] || {});
+      var img = imgEl(slotKey[n]);
+      o[n] = { where: SLOT_LABEL[n] || (img && img.alt) || n, youtube: id ? 'https://www.youtube.com/watch?v=' + id : '' };
+    });
+    return JSON.stringify(o, null, 2) + '\n';
+  }
+  function readVideos(j) {
+    var out = {};
+    if (!j || typeof j !== 'object') return out;
+    Object.keys(j).forEach(function (n) {
+      if (n.charAt(0) === '_' || !slotKey[n]) return;
+      var v = j[n] && typeof j[n] === 'object' ? j[n].youtube : j[n];
+      if (typeof v !== 'string') return;
+      if (!v.trim()) { out[n] = ''; return; }
+      var id = ytId(v);
+      if (id) out[n] = id;
+    });
+    return out;
+  }
   function applyVideo(fr, img, s) {
-    var k0 = img.getAttribute('data-ik');
-    var v = 'yt' in s ? s.yt : defaultYt[k0];       /* "" = video turned off on a frame that has a built-in one */
-    var id = typeof v === 'string' && /^[\w-]{11}$/.test(v) ? v : null;
+    var id = videoFor(img.getAttribute('data-ik'), s);
     var old = fr.querySelector(':scope > .yt');
     if (!id) { if (old) old.remove(); img.style.visibility = ''; return; }
     if (old && old.getAttribute('data-yt') === id) return;
@@ -764,7 +808,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     var h = +s.h, w = +s.w;
     hEl.style.height = h > 0 ? h + 'px' : '';
     /* a frame showing a video takes the video's 16:9 shape unless a height was set */
-    var yv = 'yt' in s ? s.yt : defaultYt[k], isVideo = typeof yv === 'string' && /^[\w-]{11}$/.test(yv);
+    var isVideo = !!videoFor(k, s);
     if (!cell) fr.style.aspectRatio = h > 0 ? 'auto' : (isVideo ? '16 / 9' : '');
     if (applyCol(k, w, s.eq === true)) return;
     wEl.style.width = w > 0 ? w + 'px' : '';
@@ -786,8 +830,13 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   /* A saved index.html carries its edits inside; then a site.json left beside
    * it on a web server must not override them. */
   var hasEmbedded = embedded && typeof embedded === 'object' && Object.keys(embedded).length > 0;
-  (hasEmbedded && !inClaude ? Promise.resolve(null) : fetch('site.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })).then(function (j) {
-    if (j && typeof j === 'object' && Object.keys(j).length) { state = normalize(j); applyAll(); savedState = JSON.parse(JSON.stringify(state)); }
+  var siteP = hasEmbedded && !inClaude ? Promise.resolve(null) : fetch('site.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  var videosP = fetch('videos.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  Promise.all([siteP, videosP]).then(function (res) {
+    var j = res[0];
+    if (j && typeof j === 'object' && Object.keys(j).length) { state = normalize(j); savedState = JSON.parse(JSON.stringify(state)); }
+    videos = readVideos(res[1]); savedVideos = JSON.parse(JSON.stringify(videos));
+    applyAll();
     ready();
   });
 
@@ -909,7 +958,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
 
   /* video dialog: paste a YouTube link */
   function openVideo(k) {
-    var cur0 = state.images[k] || {}, cur = 'yt' in cur0 ? cur0.yt : defaultYt[k];
+    var cur = videoFor(k, state.images[k] || {});
     var dlg = document.createElement('div');
     dlg.className = 'cr-back'; dlg.setAttribute('data-noncommentable', '');
     dlg.innerHTML = '<form class="cr-box yt-form" role="dialog" aria-modal="true" aria-labelledby="yt-title">' +
@@ -928,8 +977,10 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     document.addEventListener('keydown', onKey);
     function set(id) {
       var s = Object.assign({}, state.images[k]);
-      if (id) { if (id === defaultYt[k]) delete s.yt; else s.yt = id; } else if (defaultYt[k]) s.yt = ''; else delete s.yt;
+      delete s.yt;                                   /* the video lives in videos.json */
       if (Object.keys(s).length) state.images[k] = s; else delete state.images[k];
+      videos[slotOf[k]] = id || '';
+      videosDirty = true;
       applyImg(k); markDirty(); close();
     }
     dlg.querySelector('form').addEventListener('submit', function (e) {
@@ -1140,7 +1191,8 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   $('ed-toggle').addEventListener('click', function () { setEditing(true); status(inClaude ? '편집 중입니다.' : '편집 중입니다. 다 고친 뒤 index.html로 저장해 웹서버에 올리세요.'); });
   $('ed-cancel').addEventListener('click', function () {
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-    state = normalize(savedState); pending = {}; dirty = false; applyAll(); setEditing(false);
+    state = normalize(savedState); videos = JSON.parse(JSON.stringify(savedVideos)); videosDirty = false;
+    pending = {}; dirty = false; applyAll(); setEditing(false);
   });
   window.addEventListener('beforeunload', function (e) { if (dirty && !saving) { e.preventDefault(); e.returnValue = ''; } });
 
@@ -1150,6 +1202,10 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   /* standalone page: the original source with the state embedded */
   function inlineUploads(s) {
     var copy = JSON.parse(JSON.stringify(s)), jobs = [];
+    Object.keys(videos).forEach(function (n) {              /* keep videos working even without videos.json */
+      var k = slotKey[n]; if (!k) return;
+      copy.images[k] = Object.assign({}, copy.images[k], { yt: videos[n] });
+    });
     Object.keys(copy.images).forEach(function (k) {
       var src = copy.images[k].src;
       if (!src || !/^img\/u-/.test(src)) return;
@@ -1183,8 +1239,14 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = 'index.html';
       document.body.appendChild(a); a.click(); a.remove();
-      dirty = false; savedState = JSON.parse(JSON.stringify(state));
-      status('index.html을 저장했습니다. 웹서버의 index.html과 바꾸면 반영됩니다.');
+      var vids = videosDirty;
+      if (vids) setTimeout(function () {
+        var b = document.createElement('a');
+        b.href = URL.createObjectURL(new Blob([videosFile()], { type: 'application/json' })); b.download = 'videos.json';
+        document.body.appendChild(b); b.click(); b.remove();
+      }, 400);
+      dirty = false; videosDirty = false; savedState = JSON.parse(JSON.stringify(state)); savedVideos = JSON.parse(JSON.stringify(videos));
+      status(vids ? 'index.html과 videos.json을 저장했습니다. 웹서버의 두 파일을 바꾸면 반영됩니다.' : 'index.html을 저장했습니다. 웹서버의 index.html과 바꾸면 반영됩니다.');
     }).catch(function () { status('파일을 만들지 못했습니다. 페이지를 새로 고친 뒤 다시 해 보세요.', true); });
   }
   $('ed-export').addEventListener('click', downloadStandalone);
@@ -1195,11 +1257,12 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
     if (saving || !dirty) return;
     saving = true; $('ed-save').disabled = true; status('저장하는 중…');
     var files = { 'site.json': { content: stateJSON(state), contentType: 'application/json' } };
+    if (videosDirty) files['videos.json'] = { content: videosFile(), contentType: 'application/json' };
     Object.keys(pending).forEach(function (p) {
       if (JSON.stringify(state.images).indexOf('"' + p + '"') >= 0) files[p] = pending[p];
     });
     art.publish(files).then(function () {
-      saving = false; dirty = false; pending = {};
+      saving = false; dirty = false; pending = {}; videosDirty = false; savedVideos = JSON.parse(JSON.stringify(videos));
       savedState = JSON.parse(JSON.stringify(state));
       status('저장했습니다. 방문자에게도 바로 반영됩니다.');
     }, function (err) {
