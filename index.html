@@ -228,6 +228,23 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
 .sw-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; }
 .sw-links .more { font-size: 14px; font-weight: 600; color: var(--signal); text-decoration: none; }
 .sw-links .more:hover { text-decoration: underline; }
+.swgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 900px) { .swgrid { grid-template-columns: 1fr; } }
+.swc { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--signal); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+.swc.soon { border-top-color: #8698b3; }
+.swc .ph { aspect-ratio: 16 / 10; background: var(--studio); overflow: hidden; border-bottom: 1px solid var(--line); }
+.swc .ph img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
+.swc .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1 1 auto; }
+.swc .kind { font-size: 13px; font-weight: 600; color: var(--signal); }
+.swc h3 { font-family: var(--f-mono); font-size: 24px; font-weight: 600; margin-top: 4px; }
+.swc .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.swc p.d { font-size: 15px; color: var(--muted); margin-top: 12px; }
+.swc ul { margin: 12px 0 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; }
+.swc .more { margin-top: auto; padding-top: 16px; font-size: 14px; font-weight: 600; color: var(--signal); text-decoration: none; }
+.swc .more:hover { text-decoration: underline; }
+.swc .tag { margin-top: auto; padding-top: 16px; font-size: 13px; font-weight: 600; color: #b45309; }
+.swflow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 24px; font-size: 14px; color: var(--muted); }
+.swflow b { color: var(--ink); font-weight: 600; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
 /* ---- in-page editor (shown only to people who can edit) ---- */
 .st-wait body > header, .st-wait body > main, .st-wait body > footer { visibility: hidden; }
 .ed-bar { position: fixed; z-index: 90; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; max-width: calc(100vw - 32px); padding: 8px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(15, 42, 82, .18); font-family: var(--f-body); font-size: 14px; }
@@ -317,6 +334,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
       <a href="#lineup">Picking &amp; Lift</a>
       <a href="#s300">S300 Series</a>
       <a href="#specs">Specifications</a>
+      <a href="#software" data-noedit>Software</a>
       <a href="#cases" data-noedit>Case Videos</a>
       <a href="#contact" class="cta">Contact</a>
     </nav>
@@ -500,7 +518,26 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
   </div>
 </section>
 
-<section class="band" id="cases">
+<section class="band" id="software">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Software</div>
+        <h2>AMR Logis software</h2>
+        <p class="sec-intro">i-RMS for fleet control, i-OMS for order picking and i-WMS for warehouse data connect every step from order data to shipping.</p>
+      </div>
+      <div class="idx" aria-hidden="true">05</div>
+    </div>
+    <div class="swgrid">
+      <article class="swc"><div class="ph"><img src="img/sw/rms-monitor.webp" alt="i-RMS screen" width="1600" height="1000" loading="lazy"></div><div class="body"><div class="kind">Fleet management</div><h3>i-RMS</h3><div class="sub">Robot Management System</div><p class="d">Manage many robots and devices on one browser screen and turn orders into robot jobs.</p><ul><li>Live 2D monitoring · 3D viewer</li><li>Map designer · station layout</li><li>Orders · plans · products</li><li>Dashboard · simulation</li></ul><a class="more" href="i-rms.html" data-noedit>Learn more <span aria-hidden="true">→</span></a></div></article>
+      <article class="swc"><div class="ph"><img src="img/sw/oms-pick.webp" alt="i-OMS screen" width="1600" height="1000" loading="lazy"></div><div class="body"><div class="kind">Order picking</div><h3>i-OMS</h3><div class="sub">Order Management System</div><p class="d">The robot's touch screen tells the picker what goes where and checks every pick by barcode and weight.</p><ul><li>Up to 9 baskets per trip</li><li>Box and product barcode scan</li><li>Per-basket weight check</li><li>Auto move to next location</li></ul><a class="more" href="i-oms.html" data-noedit>Learn more <span aria-hidden="true">→</span></a></div></article>
+      <article class="swc soon"><div class="ph"><img src="img/sw/wms-ph.webp" alt="i-WMS screen" width="1600" height="1000" loading="lazy"></div><div class="body"><div class="kind">Warehouse management</div><h3>i-WMS</h3><div class="sub">Warehouse Management System</div><p class="d">Manages receiving, storage, stock and shipping data and feeds orders and products to i-RMS.</p><ul><li>Products · locations · stock</li><li>Order intake · release</li><li>Linked to i-RMS · i-OMS</li></ul><div class="tag">Details coming</div></div></article>
+    </div>
+    <div class="swflow"><b>Order & product data</b> <span aria-hidden="true">→</span> <b>i-RMS assigns & routes</b> <span aria-hidden="true">→</span> <b>AMR + i-OMS pick & check</b> <span aria-hidden="true">→</span> <b>Pack & ship</b></div>
+  </div>
+</section>
+
+<section class="band alt" id="cases">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -508,7 +545,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24p
         <h2>See the robots at work</h2>
         <p class="sec-intro">Watch order picking, box transfer and conveyor handover on real sites.</p>
       </div>
-      <div class="idx" aria-hidden="true">05</div>
+      <div class="idx" aria-hidden="true">06</div>
     </div>
     <div class="cases">
       <figure class="case"><div class="ph case-ph"><img data-slot="case-1" src="img/site-s200a.webp" alt="Pharmaceutical distribution center · Order picking" data-yt="qxyVpqGHPWA" width="1200" height="675" loading="lazy"></div><figcaption><b>Pharmaceutical distribution center · Order picking</b><span>Staff and order-picking AMRs pick and check each order together.</span></figcaption></figure>
